@@ -31,10 +31,45 @@ namespace {
         return CCSprite::create(name.c_str());
     }
 
+    // GD's own stars, hidden only while ours are showing.
+    void setHidden(CCNode* node, bool hide) {
+        if (!node) return;
+        if (hide && node->isVisible()) {
+            node->setVisible(false);
+            node->setUserFlag("hidden-by-fan"_spr, true);
+        }
+        else if (!hide && node->getUserFlag("hidden-by-fan"_spr)) {
+            node->setVisible(true);
+            node->setUserFlag("hidden-by-fan"_spr, false);
+        }
+    }
+
+    // The God face brings its own star and amount. Display only.
+    CCNode* godStars() {
+        auto name = fmt::format("{}/god_star.png", Mod::get()->getID());
+        auto star = CCSprite::create(name.c_str());
+        if (!star) return nullptr;
+        auto amount = Mod::get()->getSettingValue<std::string>("god-stars");
+        auto label = CCLabelBMFont::create(amount.c_str(), "bigFont.fnt");
+        label->limitLabelWidth(40.f, 0.35f, 0.1f);
+        star->setScale(11.f / star->getContentSize().width);
+        float width = label->getScaledContentSize().width + 13.f;
+        auto row = CCNode::create();
+        label->setAnchorPoint({0.f, 0.5f});
+        label->setPosition({-width / 2, 0.f});
+        star->setPosition({width / 2 - 5.5f, 0.f});
+        row->addChild(label);
+        row->addChild(star);
+        return row;
+    }
+
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
-    void applyFace(CCSprite* original, int levelID) {
+    void applyFace(CCSprite* original, int levelID, CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
+        if (auto old = original->getChildByID("god-stars"_spr)) old->removeFromParent();
+        setHidden(gdStar, false);
+        setHidden(gdAmount, false);
         if (auto old = original->getChildByID("fan-face"_spr)) {
             old->removeFromParent();
             original->setOpacity(255);
@@ -54,6 +89,15 @@ namespace {
         face->setID("fan-face"_spr);
         original->setOpacity(0);
         original->addChild(face, 10);
+
+        if (std::string(kFaces[index].file) != "f_orig_god") return;
+        if (auto row = godStars()) {
+            row->setPosition({size.width / 2, -6.f});
+            row->setID("god-stars"_spr);
+            original->addChild(row, 11);
+            setHidden(gdStar, true);
+            setHidden(gdAmount, true);
+        }
     }
 
     class FacePopup : public geode::Popup {
@@ -181,7 +225,8 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
     }
 
     void showFace() {
-        if (m_level) applyFace(m_difficultySprite, m_level->m_levelID.value());
+        if (!m_level) return;
+        applyFace(m_difficultySprite, m_level->m_levelID.value(), m_starsIcon, m_starsLabel);
     }
 
     void onChooseFace(CCObject*) {
@@ -203,6 +248,8 @@ class $modify(FaceLevelCell, LevelCell) {
         if (!m_level || !m_mainLayer) return;
         auto sprite = typeinfo_cast<CCSprite*>(
             m_mainLayer->getChildByIDRecursive("difficulty-sprite"));
-        applyFace(sprite, m_level->m_levelID.value());
+        applyFace(sprite, m_level->m_levelID.value(),
+            m_mainLayer->getChildByIDRecursive("stars-icon"),
+            m_mainLayer->getChildByIDRecursive("stars-label"));
     }
 };
