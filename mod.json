@@ -6,7 +6,7 @@
     },
     "id": "wyattgamertv.fanfaces",
     "name": "Fan Faces",
-    "version": "v0.12.0",
+    "version": "v0.20.0",
     "developer": "WyattGamerTV",
     "description": "Fan-made difficulty faces on every online level.",
     "dependencies": {
@@ -22,7 +22,7 @@
         "auto-faces": {
             "type": "bool",
             "name": "Faces on every level",
-            "description": "Give every online level a fan face. Demons get the faces worth 10 stars or more.",
+            "description": "Give every online level a fan face. Demon levels only get demon faces, unrated levels get the Unrated face.",
             "default": true
         },
         "god-stars": {

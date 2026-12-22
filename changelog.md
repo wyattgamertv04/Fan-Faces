@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.20.0
+- Every face on the ? screen now opens levels
+
+## v0.19.0
+- Faces for Solver and Absolute End by Maxdash07
+
+## v0.18.0
+- 30 new non-demon faces
+
+## v0.17.0
+- 20 new faces, each shown on its own level
+
+## v0.16.0
+- Removed the two square faces
+
+## v0.15.0
+- Removed the white background behind the Silent Strength face
+
+## v0.14.0
+- Unrated levels get the Unrated face, with no stars
+
+## v0.13.0
+- Difficulty name under the stars and coins
+- Stars sit where GD puts them
+- All faces are the same size
+- Demon levels only get demon faces
+- Horns for the Artemis 13 and Silent faces
+
 ## v0.12.0
 - Every online level gets a face automatically (can be turned off)
 - NC Demon face for Nine Circles

@@ -1,5 +1,7 @@
 #pragma once
+#include <cctype>
 #include <cstdint>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -37,6 +39,58 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_solver", "Solver", 300000000},
+    {"f_orig_absolute_end", "Absolute End", 500000000},
+    {"f_orig_cozy", "Cozy", 1.1},
+    {"f_orig_giggly", "Giggly", 1.2},
+    {"f_orig_sprout", "Sprout", 1.3},
+    {"f_orig_bunny", "Bunny", 1.4},
+    {"f_orig_kitty", "Kitty", 1.5},
+    {"f_orig_puppy", "Puppy", 1.6},
+    {"f_orig_froggy", "Froggy", 1.7},
+    {"f_orig_birdie", "Birdie", 1.8},
+    {"f_orig_winky", "Winky", 1.9},
+    {"f_orig_party", "Party", 2.2},
+    {"f_orig_blushing", "Blushing", 2.4},
+    {"f_orig_bookish", "Bookish", 2.6},
+    {"f_orig_snowy", "Snowy", 2.8},
+    {"f_orig_cactus", "Cactus", 3.1},
+    {"f_orig_cool", "Cool", 3.3},
+    {"f_orig_groovy", "Groovy", 3.6},
+    {"f_orig_honey_bee", "Honey Bee", 3.8},
+    {"f_orig_chef", "Chef", 4.2},
+    {"f_orig_cowboy", "Cowboy", 4.5},
+    {"f_orig_pirate", "Pirate", 4.8},
+    {"f_orig_detective", "Detective", 5.3},
+    {"f_orig_smug", "Smug", 5.7},
+    {"f_orig_dizzy", "Dizzy", 6.2},
+    {"f_orig_teary", "Teary", 6.6},
+    {"f_orig_shocked", "Shocked", 7.2},
+    {"f_orig_determined", "Determined", 7.8},
+    {"f_orig_ninja", "Ninja", 8.4},
+    {"f_orig_alien", "Alien", 8.8},
+    {"f_orig_wizard", "Wizard", 9.3},
+    {"f_orig_starstruck", "Starstruck", 9.7},
+    {"f_orig_society", "Society", 800000000},
+    {"f_orig_thinking_space", "Thinking Space II", 780000000},
+    {"f_orig_amethyst", "Amethyst", 760000000},
+    {"f_orig_tidal_wave", "Tidal Wave", 740000000},
+    {"f_orig_avernus", "Avernus", 720000000},
+    {"f_orig_acheron", "Acheron", 700000000},
+    {"f_orig_abyss", "Abyss of Darkness", 680000000},
+    {"f_orig_sakupen", "Sakupen Circles", 660000000},
+    {"f_orig_firework", "Firework", 640000000},
+    {"f_orig_golden", "The Golden", 620000000},
+    {"f_orig_crimson_planet", "Crimson Planet", 500000000},
+    {"f_orig_zodiac", "Zodiac", 480000000},
+    {"f_orig_bloodlust", "Bloodlust", 450000000},
+    {"f_orig_erebus", "Erebus", 400000000},
+    {"f_orig_yatagarasu", "Yatagarasu", 350000000},
+    {"f_orig_sonic_wave", "Sonic Wave", 300000000},
+    {"f_orig_digital_descent", "Digital Descent", 280000000},
+    {"f_orig_bloodbath", "Bloodbath", 250000000},
+    {"f_orig_cataclysm", "Cataclysm", 200000000},
+    {"f_orig_icdx", "ICE Carbon Diablo X", 150000000},
     {"f_orig_sleepy", "Sleepy", 1.5},
     {"f_orig_minty", "Minty", 2.5},
     {"f_orig_bubbly", "Bubbly", 3.5},
@@ -264,7 +318,6 @@ inline constexpr Face kFaces[] = {
     {"f_free_peaceful", "Free peaceful", 5},
     {"f_freebie_peaceful", "Freebie Peaceful", 5},
     {"f_garnpda_dmeun", "Garnpda Dmeun", 5},
-    {"f_glubfub3", "Glubfub3", 5},
     {"f_grandpa_demon", "Grandpa demon", 10},
     {"f_great_grandpa_demon", "Great Grandpa Demon", 10},
     {"f_great_great_grandpa_demon", "Great Great Grandpa Demon", 10},
@@ -379,7 +432,6 @@ inline constexpr Face kFaces[] = {
     {"f_toguh", "Toguh", 5},
     {"f_traumatized_new", "Traumatized NEW", 5},
     {"f_treachery", "Treachery", 5},
-    {"f_trendinglpng", "TrendingLPNG", 5},
     {"f_tusuegra_demon", "Tusuegra Demon", 10},
     {"f_unrated", "Unrated", 5},
     {"f_very_insane", "Very Insane", 5},
@@ -403,24 +455,100 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {148598469, "f_orig_artemis"},        // Artemis 13 by mvngo
     {59075347, "f_orig_tartarus"},        // Tartarus, Dolphy's upload
     {4284013, "f_orig_nc_demon"},         // Nine Circles by Zobros
+    {127323087, "f_orig_society"},  // Society
+    {119544028, "f_orig_thinking_space"},  // Thinking Space II
+    {119550490, "f_orig_amethyst"},  // Amethyst
+    {86407629, "f_orig_tidal_wave"},  // Tidal Wave
+    {89496627, "f_orig_avernus"},  // Avernus
+    {73667628, "f_orig_acheron"},  // Acheron
+    {49896559, "f_orig_abyss"},  // Abyss of Darkness
+    {76962930, "f_orig_sakupen"},  // Sakupen Circles
+    {75206202, "f_orig_firework"},  // Firework
+    {60978746, "f_orig_golden"},  // The Golden
+    {45866767, "f_orig_crimson_planet"},  // Crimson Planet
+    {52374843, "f_orig_zodiac"},  // Zodiac
+    {42584142, "f_orig_bloodlust"},  // Bloodlust
+    {31462941, "f_orig_erebus"},  // Erebus
+    {28220417, "f_orig_yatagarasu"},  // Yatagarasu
+    {26681070, "f_orig_sonic_wave"},  // Sonic Wave
+    {37456092, "f_orig_digital_descent"},  // Digital Descent
+    {10565740, "f_orig_bloodbath"},  // Bloodbath
+    {3979721, "f_orig_cataclysm"},  // Cataclysm
+    {814678, "f_orig_icdx"},  // ICE Carbon Diablo X
 };
 
-// The face a level gets when nothing else picks one. Demons draw from the
-// faces worth 10 stars or more, other levels from the rest. The same level
+// A demon face is one with "demon" in its name.
+inline bool isDemonFace(Face const& face) {
+    std::string name = face.name;
+    for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return name.find("demon") != std::string::npos;
+}
+
+// Unrated levels always get this one.
+inline constexpr std::string_view kUnratedFace = "f_unrated";
+
+inline int unratedFaceIndex() {
+    int index = 0;
+    for (auto const& face : kFaces) {
+        if (kUnratedFace == face.file) return index;
+        ++index;
+    }
+    return -1;
+}
+
+// The face a rated level gets when nothing else picks one. Demon levels only get
+// demon faces, other levels get the rest under 10 stars. The same level
 // always gets the same face. Level-specific faces and God are left out.
 inline int autoFaceIndex(int levelID, bool demon) {
     std::vector<int> pool;
     int index = 0;
     for (auto const& face : kFaces) {
-        bool reserved = face.stars <= 0;
+        bool reserved = face.stars <= 0 || std::string_view(face.file) == kUnratedFace;
         for (auto const& entry : kDefaultFaces) {
             if (std::string_view(entry.file) == face.file) reserved = true;
         }
-        if (!reserved && (face.stars >= 10) == demon) pool.push_back(index);
+        bool fits = demon ? isDemonFace(face) : !isDemonFace(face) && face.stars < 10;
+        if (!reserved && fits) pool.push_back(index);
         ++index;
     }
     if (pool.empty()) return -1;
     // Scramble the ID so neighbouring levels do not get neighbouring faces.
     auto mixed = static_cast<std::uint32_t>(levelID) * 2654435761u;
     return pool[(mixed >> 8) % pool.size()];
+}
+
+// Levels found by name and uploader, for ones whose ID is not listed above.
+// Both texts are lower case. The uploader only has to contain the text.
+struct NamedFace { char const* level; char const* creator; char const* file; };
+
+inline constexpr NamedFace kNamedFaces[] = {
+    {"solver", "maxdash", "f_orig_solver"},
+    {"absolute end", "maxdash", "f_orig_absolute_end"},
+};
+
+inline char const* namedFace(std::string name, std::string creator) {
+    for (auto* text : {&name, &creator}) {
+        for (auto& c : *text) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    for (auto const& entry : kNamedFaces) {
+        if (name == entry.level && creator.find(entry.creator) != std::string::npos) {
+            return entry.file;
+        }
+    }
+    return nullptr;
+}
+
+// For the "?" screen: a face with no levels gets one page of rated levels.
+// Demon faces page through demons, the others through easy to insane levels.
+inline bool linksDemons(Face const& face) {
+    return face.stars <= 0 || isDemonFace(face);
+}
+
+// Each face takes a different page, so two faces do not share levels.
+inline int linkPage(int faceIndex) {
+    int page = 0;
+    for (int i = 0; i < faceIndex; ++i) {
+        if (linksDemons(kFaces[i]) == linksDemons(kFaces[faceIndex])) ++page;
+    }
+    return page;
 }

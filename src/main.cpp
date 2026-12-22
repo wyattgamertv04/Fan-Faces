@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
+#include <Geode/modify/LevelBrowserLayer.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/LevelSearchLayer.hpp>
@@ -19,6 +20,9 @@ namespace {
     constexpr int kPerPage = 24;
 
     std::string key(int levelID) { return "face-" + std::to_string(levelID); }
+
+    // Set on levels linked by the "?" screen, so their stars are not counted.
+    std::string linkedKey(int levelID) { return "linked-" + std::to_string(levelID); }
 
     // The saved face for a level, as an index into kFaces, or -1.
     // The file name is saved, so adding faces later does not shift picks.
@@ -98,11 +102,37 @@ namespace {
         return row;
     }
 
+    // Saves the face of a level known by name, unless something was picked.
+    void claimByName(GJGameLevel* level) {
+        int id = level->m_levelID.value();
+        if (id <= 0 || !Mod::get()->getSavedValue<std::string>(key(id)).empty()) return;
+        std::string name = level->m_levelName;
+        std::string creator = level->m_creatorName;
+        if (auto file = namedFace(name, creator)) {
+            Mod::get()->setSavedValue<std::string>(key(id), file);
+        }
+    }
+
+    // A point of another node, in this node's space.
+    CCPoint pointIn(CCNode* space, CCNode* node) {
+        return space->convertToNodeSpace(
+            node->getParent()->convertToWorldSpace(node->getPosition()));
+    }
+
+    // The width of GD's round Normal face, so ours are all the same size.
+    float roundFaceWidth(CCSprite* original) {
+        auto frame = CCSpriteFrameCache::sharedSpriteFrameCache()
+            ->spriteFrameByName("difficulty_02_btn2.png");
+        return frame ? frame->getOriginalSize().width : original->getContentSize().width;
+    }
+
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
-    void applyFace(CCSprite* original, int levelID, bool demon, CCNode* gdStar, CCNode* gdAmount) {
+    void applyFace(CCSprite* original, int levelID, int levelStars, CCNode* root,
+                   CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
+        if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
         setHidden(gdStar, false);
         setHidden(gdAmount, false);
         if (auto old = original->getChildByID("fan-face"_spr)) {
@@ -114,7 +144,8 @@ namespace {
         // Every other online level, unless "GD face" was chosen for it.
         if (!picked && levelID > 0 && Mod::get()->getSettingValue<bool>("auto-faces")
             && Mod::get()->getSavedValue<std::string>(key(levelID)) != "none") {
-            index = autoFaceIndex(levelID, demon);
+            index = levelStars > 0
+                ? autoFaceIndex(levelID, levelStars >= 10) : unratedFaceIndex();
         }
         if (index < 0) return;
         auto face = faceSprite(index);
@@ -124,23 +155,52 @@ namespace {
         if (picked) rememberLevel(levelID, true);
 
         auto size = original->getContentSize();
-        auto own = face->getContentSize();
-        face->setScale(size.width * 1.05f / std::max(own.width, own.height));
+        float width = roundFaceWidth(original);
+        // The body is 180 px of each 300 px image.
+        face->setScale(width * 300.f / 180.f / face->getContentSize().width);
         // Some frames have the difficulty's name under the face.
         float y = size.height > size.width * 1.1f
             ? size.height - size.width / 2 : size.height / 2;
-        face->setPosition({size.width / 2, y});
+        float x = size.width / 2;
+        face->setPosition({x, y});
         face->setID("fan-face"_spr);
         original->setOpacity(0);
         original->addChild(face, 10);
 
-        if (auto row = fanStars(index)) {
-            row->setPosition({size.width / 2, -6.f});
+        // Our stars go where GD shows its own. Unrated levels have none,
+        // so theirs go just under the face.
+        float starY = y - width / 2 - 6.f;
+        if (gdStar && gdStar->getParent() && gdStar->isVisible()) {
+            float gdY = pointIn(original, gdStar).y;
+            if (gdY < y) starY = gdY;
+        }
+        float bottom = starY + 6.f;
+        // An automatic unrated face has no stars, like GD.
+        CCNode* row = picked || levelStars > 0 ? fanStars(index) : nullptr;
+        if (!row) bottom = y - width / 2;
+        if (row) {
+            row->setPosition({x, starY});
             row->setID("fan-stars"_spr);
             original->addChild(row, 11);
             setHidden(gdStar, true);
             setHidden(gdAmount, true);
+            bottom = starY - 6.f;
         }
+
+        // The name goes under the stars, and under the coins if there are any.
+        for (int i = 1; root && i <= 3; ++i) {
+            auto coin = root->getChildByIDRecursive(fmt::format("coin-icon-{}", i));
+            if (!coin || !coin->getParent() || !coin->isVisible()) continue;
+            auto at = pointIn(original, coin);
+            if (std::abs(at.x - x) > width || at.y >= y) continue;
+            bottom = std::min(bottom, at.y - coin->getScaledContentSize().height / 2);
+        }
+        auto name = CCLabelBMFont::create(kFaces[index].name, "bigFont.fnt");
+        name->limitLabelWidth(width * 1.6f, 0.3f, 0.1f);
+        name->setAnchorPoint({0.5f, 1.f});
+        name->setPosition({x, bottom - 1.f});
+        name->setID("fan-name"_spr);
+        original->addChild(name, 11);
     }
 
     class FacePopup : public geode::Popup {
@@ -226,31 +286,58 @@ namespace {
 
         void choose(std::string const& file, char const* message) {
             Mod::get()->setSavedValue<std::string>(key(m_levelID), file);
+            Mod::get()->setSavedValue<bool>(linkedKey(m_levelID), false);
             rememberLevel(m_levelID, file != "none");
             m_onChange();
             Notification::create(message)->show();
             this->onClose(nullptr);
         }
 
-        // From the search screen: open the levels you gave this face.
-        void showLevels(int index) {
-            std::string ids;
-            int count = 0;
-            for (int id : facedLevels()) {
-                if (chosenFace(id) != index) continue;
-                if (count++ == 100) break;
-                if (!ids.empty()) ids += ",";
-                ids += std::to_string(id);
-            }
-            if (ids.empty()) {
-                Notification::create(fmt::format(
-                    "{}: no levels yet", kFaces[index].name))->show();
-                return;
-            }
-            auto search = GJSearchObject::create(SearchType::MapPackOnClick, ids);
+        void openSearch(GJSearchObject* search) {
             this->onClose(nullptr);
             CCDirector::get()->pushScene(
                 CCTransitionFade::create(0.5f, LevelBrowserLayer::scene(search)));
+        }
+
+        // From the search screen: every face leads to levels.
+        void showLevels(int index) {
+            std::vector<int> levels = facedLevels();
+            for (auto const& entry : kDefaultFaces) levels.push_back(entry.levelID);
+
+            std::string ids;
+            std::vector<int> added;
+            for (int id : levels) {
+                if (added.size() == 100) break;
+                if (chosenFace(id) != index) continue;
+                if (std::find(added.begin(), added.end(), id) != added.end()) continue;
+                added.push_back(id);
+                if (!ids.empty()) ids += ",";
+                ids += std::to_string(id);
+            }
+            if (!ids.empty()) {
+                this->openSearch(GJSearchObject::create(SearchType::MapPackOnClick, ids));
+                return;
+            }
+
+            auto const& face = kFaces[index];
+            if (index == unratedFaceIndex()) {
+                this->openSearch(GJSearchObject::create(SearchType::Recent));
+                return;
+            }
+            for (auto const& entry : kNamedFaces) {
+                if (std::string(entry.file) == face.file) {
+                    this->openSearch(GJSearchObject::create(SearchType::Search, entry.level));
+                    return;
+                }
+            }
+
+            // No levels yet: show rated levels and link them as they load.
+            auto search = GJSearchObject::create(SearchType::Search);
+            search->m_starFilter = true;
+            search->m_difficulty = linksDemons(face) ? "-2" : "1,2,3,4,5";
+            search->m_page = linkPage(index);
+            search->setUserObject("link-face"_spr, CCString::create(face.file));
+            this->openSearch(search);
         }
 
         void onPick(CCObject* sender) {
@@ -298,8 +385,10 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
 
     void showFace() {
         if (!m_level) return;
+        claimByName(m_level);
         applyFace(m_difficultySprite, m_level->m_levelID.value(),
-            m_level->m_stars.value() >= 10, m_starsIcon, m_starsLabel);
+            m_level->m_stars.value(), this,
+            m_starsIcon, m_starsLabel);
     }
 
     void onChooseFace(CCObject*) {
@@ -321,9 +410,32 @@ class $modify(FaceLevelCell, LevelCell) {
         if (!m_level || !m_mainLayer) return;
         auto sprite = typeinfo_cast<CCSprite*>(
             m_mainLayer->getChildByIDRecursive("difficulty-sprite"));
-        applyFace(sprite, m_level->m_levelID.value(), m_level->m_stars.value() >= 10,
+        claimByName(m_level);
+        applyFace(sprite, m_level->m_levelID.value(), m_level->m_stars.value(),
+            m_mainLayer,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
             m_mainLayer->getChildByIDRecursive("stars-label"));
+    }
+};
+
+// Gives the face picked on the "?" screen to the levels it loads. Levels
+// that already have a face of their own keep it.
+class $modify(FaceBrowserLayer, LevelBrowserLayer) {
+    void loadLevelsFinished(CCArray* levels, char const* searchKey, int type) {
+        auto link = m_searchObject ? typeinfo_cast<CCString*>(
+            m_searchObject->getUserObject("link-face"_spr)) : nullptr;
+        if (link && levels) {
+            for (auto level : CCArrayExt<GJGameLevel*>(levels)) {
+                int id = level->m_levelID.value();
+                if (id <= 0 || chosenFace(id) >= 0) continue;
+                if (Mod::get()->getSavedValue<std::string>(key(id)) == "none") continue;
+                Mod::get()->setSavedValue<std::string>(key(id), link->getCString());
+                Mod::get()->setSavedValue<bool>(linkedKey(id), true);
+                rememberLevel(id, true);
+            }
+        }
+        // The cells are built in here, so the faces are saved first.
+        LevelBrowserLayer::loadLevelsFinished(levels, searchKey, type);
     }
 };
 
@@ -378,6 +490,7 @@ class $modify(FaceGarageLayer, GJGarageLayer) {
 
         double total = 0;
         for (int id : facedLevels()) {
+            if (Mod::get()->getSavedValue<bool>(linkedKey(id))) continue;
             auto face = chosenFace(id);
             if (face >= 0) total += starsFor(face);
         }
