@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.43.0
+- The level complete screen now shows the face's star amount
+- Completed levels are counted in the icon kit total
+
 ## v0.42.0
 - Thinking Space face
 

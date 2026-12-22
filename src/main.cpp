@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/EndLevelLayer.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
 #include <Geode/modify/LevelBrowserLayer.hpp>
 #include <Geode/modify/LevelCell.hpp>
@@ -141,19 +142,8 @@ namespace {
     // such as horns and spikes stick out past it.
     constexpr float kFaceWidth = 34.f;
 
-    // Draws the pick on top of GD's face. GD's own face is only made
-    // transparent, so the featured and epic rings around it stay.
-    void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
-                   CCNode* gdStar, CCNode* gdAmount) {
-        if (!original) return;
-        if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
-        if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
-        setHidden(gdStar, false);
-        setHidden(gdAmount, false);
-        if (auto old = original->getChildByID("fan-face"_spr)) {
-            old->removeFromParent();
-            original->setOpacity(255);
-        }
+    // The face a level shows, or -1 for GD's own.
+    int faceFor(int levelID, int levelStars, int tier, bool& picked) {
         int index = chosenFace(levelID);
         // A demon or auto face picked before a level was rated waits until it is.
         // Faces made for one level stay on that level.
@@ -176,6 +166,24 @@ namespace {
             else if (levelStars == 1) index = oneStarFaceIndex();
             else index = autoFaceIndex(levelID, tier);
         }
+        return index;
+    }
+
+    // Draws the pick on top of GD's face. GD's own face is only made
+    // transparent, so the featured and epic rings around it stay.
+    void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
+                   CCNode* gdStar, CCNode* gdAmount) {
+        if (!original) return;
+        if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
+        if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
+        setHidden(gdStar, false);
+        setHidden(gdAmount, false);
+        if (auto old = original->getChildByID("fan-face"_spr)) {
+            old->removeFromParent();
+            original->setOpacity(255);
+        }
+        bool picked = false;
+        int index = faceFor(levelID, levelStars, tier, picked);
         if (index < 0) return;
         auto face = faceSprite(index);
         if (!face) return;  // missing image: keep GD's face
@@ -469,6 +477,56 @@ class $modify(FaceLevelCell, LevelCell) {
             m_mainLayer,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
             m_mainLayer->getChildByIDRecursive("stars-label"));
+    }
+};
+
+// The reward on the level complete screen shows the face's amount. It is
+// only what you see: GD still gives, and saves, its normal stars.
+class $modify(FaceEndLayer, EndLevelLayer) {
+    static void onModify(auto& self) {
+        if (!self.setHookPriorityAfterPost("EndLevelLayer::showLayer", "geode.node-ids")) {
+            log::warn("Could not set hook priority");
+        }
+    }
+
+    void showLayer(bool instant) {
+        EndLevelLayer::showLayer(instant);
+        if (!m_playLayer || !m_playLayer->m_level || !m_mainLayer) return;
+        auto level = m_playLayer->m_level;
+        int id = level->m_levelID.value();
+        int stars = level->m_stars.value();
+        if (id <= 0 || stars <= 0) return;
+
+        // Platformer levels reward moons instead of stars.
+        auto label = typeinfo_cast<CCLabelBMFont*>(
+            m_mainLayer->getChildByIDRecursive("star-label"));
+        if (!label) {
+            label = typeinfo_cast<CCLabelBMFont*>(
+                m_mainLayer->getChildByIDRecursive("moon-label"));
+        }
+        if (!label) return;  // nothing was rewarded this time
+
+        claimByName(level);
+        bool picked = false;
+        int index = faceFor(id, stars, levelTier(level), picked);
+        if (index < 0) return;
+
+        std::string amount;
+        if (unknownStars(index)) amount = "-??";
+        else {
+            double value = starsFor(index);
+            amount = (value < 0 ? "" : "+") + shortNumber(value);
+        }
+        float width = label->getScaledContentSize().width;
+        float scale = label->getScale();
+        label->setString(amount.c_str());
+        label->limitLabelWidth(std::max(width * 2.f, 50.f), scale, 0.1f);
+
+        // A completed level keeps its face, so the icon kit can count it.
+        Mod::get()->setSavedValue<std::string>(key(id), kFaces[index].file);
+        Mod::get()->setSavedValue<bool>(linkedKey(id), false);
+        Mod::get()->setSavedValue<bool>("unrated-" + std::to_string(id), false);
+        rememberLevel(id, true);
     }
 };
 
