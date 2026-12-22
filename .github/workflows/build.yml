@@ -1,0 +1,45 @@
+name: Build Geode Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+          - os: ubuntu-latest
+            target: Android64
+          - os: ubuntu-latest
+            target: Android32
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
+          target: ${{ matrix.target }}
+  package:
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Build Output
+          path: ${{ steps.build.outputs.build-output }}
+      - name: Publish release for a new version
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ steps.build.outputs.build-output }}
+        run: |
+          file=$(find "$OUTPUT" -name '*.geode' | head -1)
+          version=$(unzip -p "$file" mod.json | jq -r .version)
+          if ! gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$version" "$file" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --title "Fan Faces $version" \
+              --notes "See changelog.md for what changed."
+          fi

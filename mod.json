@@ -1,0 +1,11 @@
+{
+    "geode": "6.1.0",
+    "gd": { "win": "2.2091", "android": "2.2091" },
+    "id": "wyattgamertv.fanfaces",
+    "name": "Fan Faces",
+    "version": "v0.1.0",
+    "developer": "WyattGamerTV",
+    "description": "Pick a fan-made difficulty face for any online level.",
+    "dependencies": { "geode.node-ids": ">=v1.20.0" },
+    "resources": { "sprites": ["resources/*.png"] }
+}
