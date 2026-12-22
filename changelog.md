@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.43.1
+- Fixed a build error
+
 ## v0.43.0
 - The level complete screen now shows the face's star amount
 - Completed levels are counted in the icon kit total

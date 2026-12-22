@@ -155,7 +155,7 @@ namespace {
             }
             if (!own) index = -1;
         }
-        bool picked = index >= 0;
+        picked = index >= 0;
         // Every other online level, unless "GD face" was chosen for it.
         if (!picked && levelID > 0 && Mod::get()->getSettingValue<bool>("auto-faces")
             && Mod::get()->getSavedValue<std::string>(key(levelID)) != "none") {
