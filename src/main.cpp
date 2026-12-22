@@ -5,6 +5,7 @@
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/LevelSearchLayer.hpp>
+#include <Geode/modify/ProfilePage.hpp>
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -167,6 +168,65 @@ namespace {
             else index = autoFaceIndex(levelID, tier);
         }
         return index;
+    }
+
+    // What a beaten level adds to your counters on top of GD's own stars.
+    // Only the numbers you see change: GD's saved stats are never touched.
+    void earn(GJGameLevel* level) {
+        int id = level->m_levelID.value();
+        int stars = level->m_stars.value();
+        if (id <= 0 || stars <= 0) return;
+        claimByName(level);
+        bool picked = false;
+        int index = faceFor(id, stars, levelTier(level), picked);
+
+        auto ids = Mod::get()->getSavedValue<std::vector<int>>("earned-levels");
+        bool listed = std::find(ids.begin(), ids.end(), id) != ids.end();
+        if (index < 0) {  // "GD face": back to GD's normal amount
+            if (listed) {
+                std::erase(ids, id);
+                Mod::get()->setSavedValue<std::vector<int>>("earned-levels", ids);
+            }
+            return;
+        }
+
+        // Keep this face, so adding faces later does not change the total.
+        if (Mod::get()->getSavedValue<std::string>(key(id)) != kFaces[index].file) {
+            Mod::get()->setSavedValue<std::string>(key(id), kFaces[index].file);
+            Mod::get()->setSavedValue<bool>(linkedKey(id), false);
+            rememberLevel(id, true);
+        }
+        // AcUtO's amount is unknown, so the level then adds nothing at all.
+        double shown = unknownStars(index) ? 0.0 : starsFor(index);
+        Mod::get()->setSavedValue<double>("bonus-" + std::to_string(id), shown - stars);
+        // Platformer levels give moons.
+        Mod::get()->setSavedValue<bool>(
+            "moon-" + std::to_string(id), level->m_levelLength == 5);
+        if (!listed) {
+            ids.push_back(id);
+            Mod::get()->setSavedValue<std::vector<int>>("earned-levels", ids);
+        }
+    }
+
+    double earnedBonus(bool moons) {
+        double total = 0;
+        for (int id : Mod::get()->getSavedValue<std::vector<int>>("earned-levels")) {
+            if (Mod::get()->getSavedValue<bool>("moon-" + std::to_string(id)) != moons) continue;
+            total += Mod::get()->getSavedValue<double>("bonus-" + std::to_string(id));
+        }
+        return total;
+    }
+
+    // Adds the bonus to a counter that shows one of your own totals.
+    void addBonus(CCNode* root, char const* id, bool moons) {
+        auto label = typeinfo_cast<CCLabelBMFont*>(root->getChildByIDRecursive(id));
+        double bonus = earnedBonus(moons);
+        if (!label || bonus == 0) return;
+        auto real = geode::utils::numFromString<int>(label->getString());
+        if (!real.isOk()) return;  // not a plain number: leave it alone
+        double total = std::round((real.unwrap() + bonus) * 1000) / 1000;
+        auto text = std::abs(total) >= 1e7 ? shortNumber(total) : fmt::format("{}", total);
+        label->setString(text.c_str());
     }
 
     // Draws the pick on top of GD's face. GD's own face is only made
@@ -447,6 +507,7 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
     void showFace() {
         if (!m_level) return;
         claimByName(m_level);
+        if (m_level->m_normalPercent.value() >= 100) earn(m_level);
         applyFace(m_difficultySprite, m_level->m_levelID.value(),
             m_level->m_stars.value(), levelTier(m_level), this,
             m_starsIcon, m_starsLabel);
@@ -472,6 +533,7 @@ class $modify(FaceLevelCell, LevelCell) {
         auto sprite = typeinfo_cast<CCSprite*>(
             m_mainLayer->getChildByIDRecursive("difficulty-sprite"));
         claimByName(m_level);
+        if (m_level->m_normalPercent.value() >= 100) earn(m_level);
         applyFace(sprite, m_level->m_levelID.value(), m_level->m_stars.value(),
             levelTier(m_level),
             m_mainLayer,
@@ -522,11 +584,7 @@ class $modify(FaceEndLayer, EndLevelLayer) {
         label->setString(amount.c_str());
         label->limitLabelWidth(std::max(width * 2.f, 50.f), scale, 0.1f);
 
-        // A completed level keeps its face, so the icon kit can count it.
-        Mod::get()->setSavedValue<std::string>(key(id), kFaces[index].file);
-        Mod::get()->setSavedValue<bool>(linkedKey(id), false);
-        Mod::get()->setSavedValue<bool>("unrated-" + std::to_string(id), false);
-        rememberLevel(id, true);
+        earn(level);
     }
 };
 
@@ -592,7 +650,7 @@ class $modify(FaceSearchLayer, LevelSearchLayer) {
     }
 };
 
-// Your fan stars in the icon kit, in the column made by Stats Display API.
+// Your star and moon counters in the icon kit include the fan amounts.
 class $modify(FaceGarageLayer, GJGarageLayer) {
     static void onModify(auto& self) {
         if (!self.setHookPriorityAfterPost("GJGarageLayer::init", "capeling.garage-stats-menu")) {
@@ -602,33 +660,37 @@ class $modify(FaceGarageLayer, GJGarageLayer) {
 
     bool init() {
         if (!GJGarageLayer::init()) return false;
-        auto stats = this->getChildByID("capeling.garage-stats-menu/stats-menu");
-        auto icon = CCSprite::create(
-            fmt::format("{}/god_star.png", Mod::get()->getID()).c_str());
-        if (!stats || !icon) return true;
-
-        double total = 0;
-        for (int id : facedLevels()) {
-            if (Mod::get()->getSavedValue<bool>(linkedKey(id))) continue;
-            if (Mod::get()->getSavedValue<bool>("unrated-" + std::to_string(id))) continue;
-            auto face = chosenFace(id);
-            if (face >= 0) total += starsFor(face);
+        addBonus(this, "stars-label", false);
+        addBonus(this, "moons-label", true);
+        if (auto stats = this->getChildByID("capeling.garage-stats-menu/stats-menu")) {
+            stats->updateLayout();
         }
-
-        auto item = CCMenu::create();
-        item->setContentSize({0.f, 0.f});
-        item->setID("fan-stars-container"_spr);
-        icon->setScale(13.f / icon->getContentSize().width);
-        icon->setPosition({0.f, 0.f});
-        item->addChild(icon);
-        auto label = CCLabelBMFont::create(
-            shortNumber(total).c_str(), "bigFont.fnt");
-        label->setScale(0.34f);
-        label->setAnchorPoint({1.f, 0.5f});
-        label->setPosition({-12.f, 0.5f});
-        item->addChild(label);
-        stats->addChild(item);
-        stats->updateLayout();
         return true;
+    }
+};
+
+// The same on your own profile. Other players' profiles are left alone.
+class $modify(FaceProfilePage, ProfilePage) {
+    static void onModify(auto& self) {
+        if (!self.setHookPriorityAfterPost("ProfilePage::loadPageFromUserInfo", "geode.node-ids")) {
+            log::warn("Could not set hook priority");
+        }
+    }
+
+    void loadPageFromUserInfo(GJUserScore* score) {
+        ProfilePage::loadPageFromUserInfo(score);
+        if (!m_ownProfile || !m_mainLayer) return;
+        addBonus(m_mainLayer, "stars-label", false);
+        addBonus(m_mainLayer, "moons-label", true);
+        auto stats = m_mainLayer->getChildByID("stats-menu");
+        if (!stats) return;
+        for (auto name : {"stars-label", "moons-label"}) {
+            auto label = stats->getChildByIDRecursive(name);
+            if (label && label->getParent() != stats) {
+                label->getParent()->setContentSize(label->getScaledContentSize());
+                label->setPositionY(label->getScaledContentSize().height / 2);
+            }
+        }
+        stats->updateLayout();
     }
 };

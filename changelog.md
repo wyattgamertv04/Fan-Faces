@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.44.0
+- Beaten levels now add their face's amount to your normal star and moon counters (icon kit and your profile)
+- This replaces the separate fan star counter
+
 ## v0.43.1
 - Fixed a build error
 
