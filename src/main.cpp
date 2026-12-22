@@ -147,12 +147,26 @@ namespace {
             original->setOpacity(255);
         }
         int index = chosenFace(levelID);
+        // A demon or auto face picked before a level was rated waits until it is.
+        // Faces made for one level stay on that level.
+        if (index >= 0 && levelStars <= 0 && ratedOnly(kFaces[index])) {
+            bool own = false;
+            for (auto const& entry : kDefaultFaces) {
+                if (entry.levelID == levelID
+                    && std::string_view(entry.file) == kFaces[index].file) own = true;
+            }
+            if (!own) index = -1;
+        }
         bool picked = index >= 0;
         // Every other online level, unless "GD face" was chosen for it.
         if (!picked && levelID > 0 && Mod::get()->getSettingValue<bool>("auto-faces")
             && Mod::get()->getSavedValue<std::string>(key(levelID)) != "none") {
-            index = levelStars > 0
-                ? autoFaceIndex(levelID, tier) : unratedFaceIndex();
+            if (levelStars <= 0) {
+                index = Mod::get()->getSettingValue<bool>("unrated-faces")
+                    ? autoFaceIndex(levelID, 0, true) : unratedFaceIndex();
+            }
+            else if (levelStars == 1) index = oneStarFaceIndex();
+            else index = autoFaceIndex(levelID, tier);
         }
         if (index < 0) return;
         auto face = faceSprite(index);
@@ -160,6 +174,11 @@ namespace {
         // So default faces are listed and counted once you have seen them.
         // Automatic faces are not counted, or scrolling would add up stars.
         if (picked) rememberLevel(levelID, true);
+        // Unrated levels are left out of the icon kit's star total.
+        if (levelID > 0) {
+            Mod::get()->setSavedValue<bool>(
+                "unrated-" + std::to_string(levelID), levelStars <= 0);
+        }
 
         auto size = original->getContentSize();
         float width = std::min(kFaceWidth, original->getContentSize().width);
@@ -181,17 +200,17 @@ namespace {
             float gdY = pointIn(original, gdStar).y;
             if (gdY < y) starY = gdY;
         }
-        float bottom = starY + 6.f;
-        // An automatic unrated face has no stars, like GD.
-        CCNode* row = picked || levelStars > 0 ? fanStars(index) : nullptr;
-        if (!row) bottom = y - width / 2;
+        float bottom = starY - 6.f;
+        // Unrated levels never show stars, like GD.
+        CCNode* row = levelStars > 0 ? fanStars(index) : nullptr;
+        // With no stars (unrated), the name still takes the lower slot that
+        // rated levels use, instead of riding up against the face.
         if (row) {
             row->setPosition({x, starY});
             row->setID("fan-stars"_spr);
             original->addChild(row, 11);
             setHidden(gdStar, true);
             setHidden(gdAmount, true);
-            bottom = starY - 6.f;
         }
 
         // The name goes under the stars, and under the coins if there are any.
@@ -212,8 +231,9 @@ namespace {
 
     class FacePopup : public geode::Popup {
     public:
-        static FacePopup* create(int levelID, Function<void()> onChange) {
+        static FacePopup* create(int levelID, Function<void()> onChange, bool unrated = false) {
             auto popup = new FacePopup();
+            popup->m_unrated = unrated;
             popup->m_levelID = levelID;
             popup->m_onChange = std::move(onChange);
             if (popup->init()) {
@@ -226,6 +246,7 @@ namespace {
 
     protected:
         int m_levelID = 0;
+        bool m_unrated = false;
         int m_page = 0;
         Function<void()> m_onChange;
         CCMenu* m_grid = nullptr;
@@ -332,6 +353,14 @@ namespace {
                 this->openSearch(GJSearchObject::create(SearchType::Recent));
                 return;
             }
+            // Auto levels already have this face, so there is nothing to link.
+            if (index == oneStarFaceIndex()) {
+                auto search = GJSearchObject::create(SearchType::Search);
+                search->m_starFilter = true;
+                search->m_difficulty = "-3";
+                this->openSearch(search);
+                return;
+            }
             for (auto const& entry : kNamedFaces) {
                 if (std::string(entry.file) == face.file) {
                     this->openSearch(GJSearchObject::create(SearchType::Search, entry.level));
@@ -358,6 +387,10 @@ namespace {
                 return;
             }
             auto const& face = kFaces[sender->getTag()];
+            if (m_unrated && ratedOnly(face)) {
+                Notification::create("Demon and Auto faces are for rated levels only")->show();
+                return;
+            }
             this->choose(face.file, face.name);
         }
         void onReset(CCObject*) { this->choose("none", "Using GD's face"); }
@@ -406,7 +439,7 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
     void onChooseFace(CCObject*) {
         FacePopup::create(m_level->m_levelID.value(), [self = Ref(this)] {
             self->showFace();
-        })->show();
+        }, m_level->m_stars.value() <= 0)->show();
     }
 };
 
@@ -511,6 +544,7 @@ class $modify(FaceGarageLayer, GJGarageLayer) {
         double total = 0;
         for (int id : facedLevels()) {
             if (Mod::get()->getSavedValue<bool>(linkedKey(id))) continue;
+            if (Mod::get()->getSavedValue<bool>("unrated-" + std::to_string(id))) continue;
             auto face = chosenFace(id);
             if (face >= 0) total += starsFor(face);
         }

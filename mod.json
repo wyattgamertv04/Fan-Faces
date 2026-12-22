@@ -6,7 +6,7 @@
     },
     "id": "wyattgamertv.fanfaces",
     "name": "Fan Faces",
-    "version": "v0.23.0",
+    "version": "v0.31.1",
     "developer": "WyattGamerTV",
     "description": "Fan-made difficulty faces on every online level.",
     "dependencies": {
@@ -22,7 +22,7 @@
         "auto-faces": {
             "type": "bool",
             "name": "Faces on every level",
-            "description": "Give every online level a fan face. Extreme demons get extreme faces, other demons get demon faces, unrated levels get the Unrated face.",
+            "description": "Give every online level a fan face. Extreme demons get extreme faces, other demons get demon faces.",
             "default": true
         },
         "god-stars": {
@@ -32,6 +32,12 @@
             "default": 999000000,
             "min": 1,
             "max": 2000000000
+        },
+        "unrated-faces": {
+            "type": "bool",
+            "name": "Fan faces on unrated levels",
+            "description": "Unrated levels get a fan face with no stars. Turn off to give them the Unrated face instead. Needs auto faces on.",
+            "default": true
         }
     }
 }

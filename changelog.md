@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.31.1
+- Demon and Auto faces are for rated levels only
+
+## v0.31.0
+- Unrated levels now get fan faces too, with no stars (can be turned off in settings)
+
+## v0.30.0
+- Faces for SUPERHATEMEWORLD, Cat Planet and Stellar Night
+
+## v0.29.1
+- Unrated levels with no coins: the name now sits at the bottom
+
+## v0.29.0
+- 70 new non-demon faces
+- Moonlit: removed the blue patch in the moon
+
+## v0.28.0
+- USKC face on Sakupen circles by Nick24
+
+## v0.27.0
+- Gaggatrondra face on its level
+
+## v0.26.0
+- 20 more extreme demon faces
+- Flamewall, ORBIT and Green Bullet faces on their levels
+
+## v0.25.0
+- Baby face (0.5 stars)
+
+## v0.24.0
+- New Auto face for 1 star levels
+
 ## v0.23.0
 - 50 new non-demon faces
 

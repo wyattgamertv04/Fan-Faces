@@ -39,6 +39,106 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_superhatemeworld", "SUPERHATEMEWORLD", 200000000},
+    {"f_orig_cat_planet", "Cat Planet", 70000000},
+    {"f_orig_stellar_night", "Stellar Night", 150000000},
+    {"f_orig_calm", "Calm", 1.02},
+    {"f_orig_breezeway", "Breezeway", 1.12},
+    {"f_orig_bubblegum", "Bubblegum", 1.22},
+    {"f_orig_dewdrop", "Dewdrop", 1.32},
+    {"f_orig_sprinkle", "Sprinkle", 1.42},
+    {"f_orig_pastel", "Pastel", 1.52},
+    {"f_orig_marigold", "Marigold", 1.62},
+    {"f_orig_clover", "Clover", 1.72},
+    {"f_orig_sweetheart", "Sweetheart", 1.82},
+    {"f_orig_twinkle", "Twinkle", 1.92},
+    {"f_orig_lullaby", "Lullaby", 2.01},
+    {"f_orig_propeller", "Propeller", 2.12},
+    {"f_orig_balloon", "Balloon", 2.22},
+    {"f_orig_carefree", "Carefree", 2.32},
+    {"f_orig_beanie", "Beanie", 2.42},
+    {"f_orig_sticker", "Sticker", 2.52},
+    {"f_orig_hexagon", "Hexagon", 2.62},
+    {"f_orig_prism", "Prism", 2.72},
+    {"f_orig_checkpoint", "Checkpoint", 2.82},
+    {"f_orig_gearbox", "Gearbox", 2.92},
+    {"f_orig_signal", "Signal", 3.02},
+    {"f_orig_jester_cap", "Jester Cap", 3.12},
+    {"f_orig_scholar", "Scholar", 3.22},
+    {"f_orig_painter", "Painter", 3.32},
+    {"f_orig_explorer", "Explorer", 3.42},
+    {"f_orig_aviator", "Aviator", 3.52},
+    {"f_orig_diver", "Diver", 3.62},
+    {"f_orig_courier", "Courier", 3.72},
+    {"f_orig_referee", "Referee", 3.82},
+    {"f_orig_lantern", "Lantern", 3.92},
+    {"f_orig_puzzled", "Puzzled", 4.05},
+    {"f_orig_sheepish", "Sheepish", 4.15},
+    {"f_orig_pouty", "Pouty", 4.25},
+    {"f_orig_skeptical", "Skeptical", 4.35},
+    {"f_orig_nimbus", "Nimbus", 4.45},
+    {"f_orig_weary", "Weary", 4.55},
+    {"f_orig_soggy", "Soggy", 4.65},
+    {"f_orig_frosted", "Frosted", 4.72},
+    {"f_orig_sandstorm", "Sandstorm", 4.82},
+    {"f_orig_static", "Static", 4.92},
+    {"f_orig_cinder", "Cinder", 5.05},
+    {"f_orig_zap", "Zap", 5.15},
+    {"f_orig_thorny", "Thorny", 5.25},
+    {"f_orig_cogwheel", "Cogwheel", 5.35},
+    {"f_orig_voltage", "Voltage", 5.45},
+    {"f_orig_orbital", "Orbital", 5.55},
+    {"f_orig_cutthroat", "Cutthroat", 5.65},
+    {"f_orig_sensei", "Sensei", 5.75},
+    {"f_orig_racer", "Racer", 5.85},
+    {"f_orig_gladiator", "Gladiator", 5.95},
+    {"f_orig_molten", "Molten", 6.05},
+    {"f_orig_blizzard", "Blizzard", 6.15},
+    {"f_orig_quake", "Quake", 6.25},
+    {"f_orig_tornado", "Tornado", 6.35},
+    {"f_orig_whirlpool", "Whirlpool", 6.45},
+    {"f_orig_magnetar", "Magnetar", 6.55},
+    {"f_orig_sawblade", "Sawblade", 6.65},
+    {"f_orig_fortress", "Fortress", 6.85},
+    {"f_orig_rampage", "Rampage", 7.05},
+    {"f_orig_nitro", "Nitro", 7.25},
+    {"f_orig_overdrive", "Overdrive", 7.45},
+    {"f_orig_ironclad", "Ironclad", 7.65},
+    {"f_orig_diamond", "Diamond", 7.85},
+    {"f_orig_supercell", "Supercell", 8.05},
+    {"f_orig_vendetta", "Vendetta", 8.25},
+    {"f_orig_meltdown", "Meltdown", 8.55},
+    {"f_orig_turbulence", "Turbulence", 8.85},
+    {"f_orig_warpath", "Warpath", 9.15},
+    {"f_orig_zenith", "Zenith", 9.45},
+    {"f_orig_limitless", "Limitless", 9.95},
+    {"f_orig_uskc", "USKC", 120000000},
+    {"f_orig_gaggatrondra", "Gaggatrondra", 90000000},
+    {"f_orig_flamewall", "Flamewall", 750000000},
+    {"f_orig_green_bullet", "Green Bullet", 730000000},
+    {"f_orig_orbit", "ORBIT", 710000000},
+    {"f_orig_cyclone_demon", "Cyclone Demon", 60000},
+    {"f_orig_meteor_demon", "Meteor Demon", 61000},
+    {"f_orig_serpent_demon", "Serpent Demon", 62000},
+    {"f_orig_tyrant_demon", "Tyrant Demon", 63000},
+    {"f_orig_reaper_demon", "Reaper Demon", 64000},
+    {"f_orig_specter_demon", "Specter Demon", 65000},
+    {"f_orig_behemoth_demon", "Behemoth Demon", 66000},
+    {"f_orig_leviathan_demon", "Leviathan Demon", 67000},
+    {"f_orig_warlord_demon", "Warlord Demon", 68000},
+    {"f_orig_infernal_demon", "Infernal Demon", 69000},
+    {"f_orig_sinister_demon", "Sinister Demon", 70000},
+    {"f_orig_venomous_demon", "Venomous Demon", 71000},
+    {"f_orig_frostbite_demon", "Frostbite Demon", 72000},
+    {"f_orig_hellfire_demon", "Hellfire Demon", 73000},
+    {"f_orig_stormborn_demon", "Stormborn Demon", 74000},
+    {"f_orig_nebular_demon", "Nebular Demon", 75000},
+    {"f_orig_gilded_demon", "Gilded Demon", 76000},
+    {"f_orig_cryptic_demon", "Cryptic Demon", 77000},
+    {"f_orig_omega_demon", "Omega Demon", 78000},
+    {"f_orig_primordial_demon", "Primordial Demon", 79000},
+    {"f_orig_baby", "Baby", 0.5},
+    {"f_orig_auto", "Auto", 1},
     {"f_orig_panda", "Panda", 1.05},
     {"f_orig_fox", "Fox", 1.15},
     {"f_orig_bear", "Bear", 1.25},
@@ -555,6 +655,14 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {148598469, "f_orig_artemis"},        // Artemis 13 by mvngo
     {59075347, "f_orig_tartarus"},        // Tartarus, Dolphy's upload
     {4284013, "f_orig_nc_demon"},         // Nine Circles by Zobros
+    {57571983, "f_orig_superhatemeworld"}, // SUPERHATEMEWORLD by icedcave
+    {84766628, "f_orig_cat_planet"},      // Cat Planet by IcEDCave
+    {83244159, "f_orig_stellar_night"},   // Stellar Night by icedcave
+    {10887708, "f_orig_uskc"},            // Sakupen circles by Nick24
+    {114990369, "f_orig_gaggatrondra"},  // Gaggatrondra by JCMoon
+    {126242564, "f_orig_flamewall"},  // Flamewall by Narwall
+    {142896409, "f_orig_green_bullet"},  // Green Bullet by cherryteam
+    {133175713, "f_orig_orbit"},  // ORBIT by MindCap
     {127323087, "f_orig_society"},  // Society
     {119544028, "f_orig_thinking_space"},  // Thinking Space II
     {119550490, "f_orig_amethyst"},  // Amethyst
@@ -607,19 +715,41 @@ inline int faceTier(Face const& face) {
     return extreme ? 2 : 1;
 }
 
+// Demon, extreme and auto faces never go on unrated levels.
+inline bool ratedOnly(Face const& face) {
+    if (isDemonFace(face) || std::string_view(face.file) == "f_orig_auto") return true;
+    std::string name = face.name;
+    for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return name.find("extreme") != std::string::npos
+        || name.find("dmeun") != std::string::npos;
+}
+
+// 1 star levels are Auto and always get this one.
+inline constexpr std::string_view kAutoFace = "f_orig_auto";
+
+inline int oneStarFaceIndex() {
+    int index = 0;
+    for (auto const& face : kFaces) {
+        if (kAutoFace == face.file) return index;
+        ++index;
+    }
+    return -1;
+}
+
 // The face a rated level gets when nothing else picks one. It always matches
 // the level's tier. The same level always gets the same face. Level-specific
 // faces and God are left out.
-inline int autoFaceIndex(int levelID, int tier) {
+inline int autoFaceIndex(int levelID, int tier, bool unrated = false) {
     std::vector<int> pool;
     int index = 0;
     for (auto const& face : kFaces) {
-        bool reserved = face.stars <= 0 || std::string_view(face.file) == kUnratedFace;
+        bool reserved = face.stars <= 0 || std::string_view(face.file) == kUnratedFace
+            || std::string_view(face.file) == kAutoFace;
         for (auto const& entry : kDefaultFaces) {
             if (std::string_view(entry.file) == face.file) reserved = true;
         }
         bool fits = faceTier(face) == tier && (tier > 0 || face.stars < 10);
-        if (!reserved && fits) pool.push_back(index);
+        if (!reserved && fits && !(unrated && ratedOnly(face))) pool.push_back(index);
         ++index;
     }
     if (pool.empty()) return -1;
