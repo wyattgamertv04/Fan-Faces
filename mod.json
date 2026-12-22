@@ -6,11 +6,12 @@
     },
     "id": "wyattgamertv.fanfaces",
     "name": "Fan Faces",
-    "version": "v0.4.0",
+    "version": "v0.6.0",
     "developer": "WyattGamerTV",
     "description": "Pick a fan-made difficulty face for any online level.",
     "dependencies": {
-        "geode.node-ids": ">=v1.20.0"
+        "geode.node-ids": ">=v1.20.0",
+        "capeling.garage-stats-menu": ">=v2.0.0"
     },
     "resources": {
         "sprites": [
@@ -19,10 +20,12 @@
     },
     "settings": {
         "god-stars": {
-            "type": "string",
+            "type": "int",
             "name": "God stars",
-            "description": "The star amount shown with the God face. For looks only.",
-            "default": "999M"
+            "description": "Stars each God level is worth. For looks only.",
+            "default": 999000000,
+            "min": 1,
+            "max": 2000000000
         }
     }
 }

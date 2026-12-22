@@ -1,9 +1,14 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/GJGarageLayer.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
+#include <Geode/modify/LevelSearchLayer.hpp>
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <iterator>
 #include <string>
+#include <vector>
 #include "Faces.hpp"
 
 using namespace geode::prelude;
@@ -26,6 +31,30 @@ namespace {
         return -1;
     }
 
+    // Every level that has a fan face, so they can be listed and counted.
+    std::vector<int> facedLevels() {
+        return Mod::get()->getSavedValue<std::vector<int>>("faced-levels");
+    }
+
+    void rememberLevel(int levelID, bool hasFace) {
+        auto levels = facedLevels();
+        std::erase(levels, levelID);
+        if (hasFace) levels.push_back(levelID);
+        Mod::get()->setSavedValue<std::vector<int>>("faced-levels", levels);
+    }
+
+    std::string shortNumber(double n) {
+        if (n >= 1e9) return fmt::format("{:.4g}B", n / 1e9);
+        if (n >= 1e6) return fmt::format("{:.4g}M", n / 1e6);
+        if (n >= 1e4) return fmt::format("{:.4g}K", n / 1e3);
+        return fmt::format("{:g}", std::round(n * 100) / 100);
+    }
+
+    double starsFor(int index) {
+        if (kFaces[index].stars > 0) return kFaces[index].stars;
+        return static_cast<double>(Mod::get()->getSettingValue<int64_t>("god-stars"));
+    }
+
     CCSprite* faceSprite(int index) {
         auto name = fmt::format("{}/{}.png", Mod::get()->getID(), kFaces[index].file);
         return CCSprite::create(name.c_str());
@@ -44,12 +73,12 @@ namespace {
         }
     }
 
-    // The God face brings its own star and amount. Display only.
-    CCNode* godStars() {
+    // Each face has its own star amount. Display only.
+    CCNode* fanStars(int index) {
         auto name = fmt::format("{}/god_star.png", Mod::get()->getID());
         auto star = CCSprite::create(name.c_str());
         if (!star) return nullptr;
-        auto amount = Mod::get()->getSettingValue<std::string>("god-stars");
+        auto amount = shortNumber(starsFor(index));
         auto label = CCLabelBMFont::create(amount.c_str(), "bigFont.fnt");
         label->limitLabelWidth(40.f, 0.35f, 0.1f);
         star->setScale(11.f / star->getContentSize().width);
@@ -67,7 +96,7 @@ namespace {
     // transparent, so the featured and epic rings around it stay.
     void applyFace(CCSprite* original, int levelID, CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
-        if (auto old = original->getChildByID("god-stars"_spr)) old->removeFromParent();
+        if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
         setHidden(gdStar, false);
         setHidden(gdAmount, false);
         if (auto old = original->getChildByID("fan-face"_spr)) {
@@ -90,10 +119,9 @@ namespace {
         original->setOpacity(0);
         original->addChild(face, 10);
 
-        if (std::string(kFaces[index].file) != "f_orig_god") return;
-        if (auto row = godStars()) {
+        if (auto row = fanStars(index)) {
             row->setPosition({size.width / 2, -6.f});
-            row->setID("god-stars"_spr);
+            row->setID("fan-stars"_spr);
             original->addChild(row, 11);
             setHidden(gdStar, true);
             setHidden(gdAmount, true);
@@ -123,7 +151,7 @@ namespace {
 
         bool init() {
             if (!Popup::init(400.f, 280.f)) return false;
-            this->setTitle("Choose a face");
+            this->setTitle(m_levelID > 0 ? "Choose a face" : "Fan difficulties");
             m_page = std::max(0, chosenFace(m_levelID)) / kPerPage;
 
             m_grid = CCMenu::create();
@@ -136,11 +164,14 @@ namespace {
 
             this->addText("<", menu_selector(FacePopup::onPrevious), 130.f);
             this->addText(">", menu_selector(FacePopup::onNext), 270.f);
-            auto reset = ButtonSprite::create("GD face");
-            reset->setScale(0.55f);
-            auto button = CCMenuItemSpriteExtra::create(
-                reset, this, menu_selector(FacePopup::onReset));
-            m_buttonMenu->addChildAtPosition(button, geode::Anchor::BottomLeft, ccp(345.f, 45.f));
+            if (m_levelID > 0) {
+                auto reset = ButtonSprite::create("GD face");
+                reset->setScale(0.55f);
+                auto button = CCMenuItemSpriteExtra::create(
+                    reset, this, menu_selector(FacePopup::onReset));
+                m_buttonMenu->addChildAtPosition(
+                    button, geode::Anchor::BottomLeft, ccp(345.f, 45.f));
+            }
 
             this->fill();
             return true;
@@ -180,12 +211,38 @@ namespace {
 
         void choose(std::string const& file, char const* message) {
             Mod::get()->setSavedValue<std::string>(key(m_levelID), file);
+            rememberLevel(m_levelID, !file.empty());
             m_onChange();
             Notification::create(message)->show();
             this->onClose(nullptr);
         }
 
+        // From the search screen: open the levels you gave this face.
+        void showLevels(int index) {
+            std::string ids;
+            int count = 0;
+            for (int id : facedLevels()) {
+                if (chosenFace(id) != index) continue;
+                if (count++ == 100) break;
+                if (!ids.empty()) ids += ",";
+                ids += std::to_string(id);
+            }
+            if (ids.empty()) {
+                Notification::create(fmt::format(
+                    "{}: no levels yet", kFaces[index].name))->show();
+                return;
+            }
+            auto search = GJSearchObject::create(SearchType::MapPackOnClick, ids);
+            this->onClose(nullptr);
+            CCDirector::get()->pushScene(
+                CCTransitionFade::create(0.5f, LevelBrowserLayer::scene(search)));
+        }
+
         void onPick(CCObject* sender) {
+            if (m_levelID <= 0) {
+                this->showLevels(sender->getTag());
+                return;
+            }
             auto const& face = kFaces[sender->getTag()];
             this->choose(face.file, face.name);
         }
@@ -251,5 +308,78 @@ class $modify(FaceLevelCell, LevelCell) {
         applyFace(sprite, m_level->m_levelID.value(),
             m_mainLayer->getChildByIDRecursive("stars-icon"),
             m_mainLayer->getChildByIDRecursive("stars-label"));
+    }
+};
+
+// The "?" beside Auto in the difficulty filters.
+class $modify(FaceSearchLayer, LevelSearchLayer) {
+    static void onModify(auto& self) {
+        if (!self.setHookPriorityAfterPost("LevelSearchLayer::init", "geode.node-ids")) {
+            log::warn("Could not set hook priority");
+        }
+    }
+
+    bool init(int type) {
+        if (!LevelSearchLayer::init(type)) return false;
+        auto autoButton = this->getChildByIDRecursive("auto-filter-button");
+        if (!autoButton || !autoButton->getParent()) return true;
+
+        // Its own menu, so GD's filter code never sees the button.
+        auto where = this->convertToNodeSpace(
+            autoButton->getParent()->convertToWorldSpace(autoButton->getPosition()));
+        auto sprite = ButtonSprite::create("?");
+        sprite->setScale(0.6f);
+        auto button = CCMenuItemSpriteExtra::create(
+            sprite, this, menu_selector(FaceSearchLayer::onFanFaces));
+        button->setPosition({where.x + 36.f, where.y});
+        auto menu = CCMenu::create();
+        menu->setPosition({0, 0});
+        menu->setID("fan-faces-menu"_spr);
+        menu->addChild(button);
+        this->addChild(menu, 10);
+        return true;
+    }
+
+    void onFanFaces(CCObject*) {
+        FacePopup::create(0, [] {})->show();
+    }
+};
+
+// Your fan stars in the icon kit, in the column made by Stats Display API.
+class $modify(FaceGarageLayer, GJGarageLayer) {
+    static void onModify(auto& self) {
+        if (!self.setHookPriorityAfterPost("GJGarageLayer::init", "capeling.garage-stats-menu")) {
+            log::warn("Could not set hook priority");
+        }
+    }
+
+    bool init() {
+        if (!GJGarageLayer::init()) return false;
+        auto stats = this->getChildByID("capeling.garage-stats-menu/stats-menu");
+        auto icon = CCSprite::create(
+            fmt::format("{}/god_star.png", Mod::get()->getID()).c_str());
+        if (!stats || !icon) return true;
+
+        double total = 0;
+        for (int id : facedLevels()) {
+            auto face = chosenFace(id);
+            if (face >= 0) total += starsFor(face);
+        }
+
+        auto item = CCMenu::create();
+        item->setContentSize({0.f, 0.f});
+        item->setID("fan-stars-container"_spr);
+        icon->setScale(13.f / icon->getContentSize().width);
+        icon->setPosition({0.f, 0.f});
+        item->addChild(icon);
+        auto label = CCLabelBMFont::create(
+            shortNumber(total).c_str(), "bigFont.fnt");
+        label->setScale(0.34f);
+        label->setAnchorPoint({1.f, 0.5f});
+        label->setPosition({-12.f, 0.5f});
+        item->addChild(label);
+        stats->addChild(item);
+        stats->updateLayout();
+        return true;
     }
 };
