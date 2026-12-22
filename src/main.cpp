@@ -22,13 +22,17 @@ namespace {
     std::string key(int levelID) { return "face-" + std::to_string(levelID); }
 
     // Set on levels linked by the "?" screen, so their stars are not counted.
-    std::string linkedKey(int levelID) { return "linked-" + std::to_string(levelID); }
+    std::string linkedKey(int levelID) { return "linked2-" + std::to_string(levelID); }
 
     // The saved face for a level, as an index into kFaces, or -1.
     // The file name is saved, so adding faces later does not shift picks.
     int chosenFace(int levelID) {
         if (levelID <= 0) return -1;
         auto saved = Mod::get()->getSavedValue<std::string>(key(levelID));
+        // Links made by version 0.20 and 0.21 ignored the level's difficulty.
+        if (Mod::get()->getSavedValue<bool>("linked-" + std::to_string(levelID))) {
+            saved.clear();
+        }
         if (saved.empty()) {
             // Nothing picked. "GD face" saves "none", which skips this.
             for (auto const& entry : kDefaultFaces) {
@@ -113,6 +117,12 @@ namespace {
         }
     }
 
+    // Matches faceTier in Faces.hpp. GD stores 6 for extreme demons.
+    int levelTier(GJGameLevel* level) {
+        if (level->m_stars.value() < 10) return 0;
+        return level->m_demonDifficulty == 6 ? 2 : 1;
+    }
+
     // A point of another node, in this node's space.
     CCPoint pointIn(CCNode* space, CCNode* node) {
         return space->convertToNodeSpace(
@@ -125,7 +135,7 @@ namespace {
 
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
-    void applyFace(CCSprite* original, int levelID, int levelStars, CCNode* root,
+    void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
                    CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
@@ -142,7 +152,7 @@ namespace {
         if (!picked && levelID > 0 && Mod::get()->getSettingValue<bool>("auto-faces")
             && Mod::get()->getSavedValue<std::string>(key(levelID)) != "none") {
             index = levelStars > 0
-                ? autoFaceIndex(levelID, levelStars >= 10) : unratedFaceIndex();
+                ? autoFaceIndex(levelID, tier) : unratedFaceIndex();
         }
         if (index < 0) return;
         auto face = faceSprite(index);
@@ -284,6 +294,7 @@ namespace {
         void choose(std::string const& file, char const* message) {
             Mod::get()->setSavedValue<std::string>(key(m_levelID), file);
             Mod::get()->setSavedValue<bool>(linkedKey(m_levelID), false);
+            Mod::get()->setSavedValue<bool>("linked-" + std::to_string(m_levelID), false);
             rememberLevel(m_levelID, file != "none");
             m_onChange();
             Notification::create(message)->show();
@@ -331,7 +342,11 @@ namespace {
             // No levels yet: show rated levels and link them as they load.
             auto search = GJSearchObject::create(SearchType::Search);
             search->m_starFilter = true;
-            search->m_difficulty = linksDemons(face) ? "-2" : "1,2,3,4,5";
+            search->m_difficulty = faceTier(face) > 0 ? "-2" : "1,2,3,4,5";
+            // The server's demon filter counts 1 = easy up to 5 = extreme.
+            if (faceTier(face) == 2) {
+                search->m_demonFilter = static_cast<GJDifficulty>(5);
+            }
             search->m_page = linkPage(index);
             search->setUserObject("link-face"_spr, CCString::create(face.file));
             this->openSearch(search);
@@ -384,7 +399,7 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
         if (!m_level) return;
         claimByName(m_level);
         applyFace(m_difficultySprite, m_level->m_levelID.value(),
-            m_level->m_stars.value(), this,
+            m_level->m_stars.value(), levelTier(m_level), this,
             m_starsIcon, m_starsLabel);
     }
 
@@ -409,6 +424,7 @@ class $modify(FaceLevelCell, LevelCell) {
             m_mainLayer->getChildByIDRecursive("difficulty-sprite"));
         claimByName(m_level);
         applyFace(sprite, m_level->m_levelID.value(), m_level->m_stars.value(),
+            levelTier(m_level),
             m_mainLayer,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
             m_mainLayer->getChildByIDRecursive("stars-label"));
@@ -421,13 +437,20 @@ class $modify(FaceBrowserLayer, LevelBrowserLayer) {
     void loadLevelsFinished(CCArray* levels, char const* searchKey, int type) {
         auto link = m_searchObject ? typeinfo_cast<CCString*>(
             m_searchObject->getUserObject("link-face"_spr)) : nullptr;
+        int tier = -1;
+        for (auto const& face : kFaces) {
+            if (link && std::string(face.file) == link->getCString()) tier = faceTier(face);
+        }
         if (link && levels) {
             for (auto level : CCArrayExt<GJGameLevel*>(levels)) {
                 int id = level->m_levelID.value();
                 if (id <= 0 || chosenFace(id) >= 0) continue;
+                // Only rated levels of the face's own tier.
+                if (level->m_stars.value() <= 0 || levelTier(level) != tier) continue;
                 if (Mod::get()->getSavedValue<std::string>(key(id)) == "none") continue;
                 Mod::get()->setSavedValue<std::string>(key(id), link->getCString());
                 Mod::get()->setSavedValue<bool>(linkedKey(id), true);
+                Mod::get()->setSavedValue<bool>("linked-" + std::to_string(id), false);
                 rememberLevel(id, true);
             }
         }

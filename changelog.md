@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.23.0
+- 50 new non-demon faces
+
+## v0.22.0
+- 50 new extreme demon faces
+- Extreme demons only get extreme demon faces
+- The ? screen only links levels that match the face, and old links are dropped
+
 ## v0.21.0
 - Faces are now the size of GD's own
 

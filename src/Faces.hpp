@@ -39,6 +39,106 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_panda", "Panda", 1.05},
+    {"f_orig_fox", "Fox", 1.15},
+    {"f_orig_bear", "Bear", 1.25},
+    {"f_orig_koala", "Koala", 1.35},
+    {"f_orig_mouse", "Mouse", 1.45},
+    {"f_orig_pig", "Pig", 1.55},
+    {"f_orig_penguin", "Penguin", 1.65},
+    {"f_orig_owl", "Owl", 1.75},
+    {"f_orig_monkey", "Monkey", 1.85},
+    {"f_orig_lion", "Lion", 1.95},
+    {"f_orig_cow", "Cow", 2.05},
+    {"f_orig_octopus", "Octopus", 2.15},
+    {"f_orig_ladybug", "Ladybug", 2.25},
+    {"f_orig_fishy", "Fishy", 2.35},
+    {"f_orig_unicorn", "Unicorn", 2.45},
+    {"f_orig_reindeer", "Reindeer", 2.55},
+    {"f_orig_apple", "Apple", 2.65},
+    {"f_orig_lemony", "Lemony", 2.75},
+    {"f_orig_strawberry", "Strawberry", 2.85},
+    {"f_orig_watermelon", "Watermelon", 2.95},
+    {"f_orig_peachy", "Peachy", 3.05},
+    {"f_orig_donut", "Donut", 3.15},
+    {"f_orig_cupcake", "Cupcake", 3.25},
+    {"f_orig_mushroom", "Mushroom", 3.4},
+    {"f_orig_pineapple", "Pineapple", 3.55},
+    {"f_orig_blueberry", "Blueberry", 3.7},
+    {"f_orig_avocado", "Avocado", 3.85},
+    {"f_orig_cookie", "Cookie", 4.0},
+    {"f_orig_sunshine", "Sunshine", 4.15},
+    {"f_orig_cloudy", "Cloudy", 4.3},
+    {"f_orig_rainy", "Rainy", 4.45},
+    {"f_orig_snowflake", "Snowflake", 4.6},
+    {"f_orig_leafy", "Leafy", 4.75},
+    {"f_orig_blossom", "Blossom", 4.9},
+    {"f_orig_moonlit", "Moonlit", 5.1},
+    {"f_orig_windy", "Windy", 5.25},
+    {"f_orig_crowned", "Crowned", 5.4},
+    {"f_orig_artist", "Artist", 5.55},
+    {"f_orig_sailor", "Sailor", 5.7},
+    {"f_orig_astronaut", "Astronaut", 5.9},
+    {"f_orig_farmer", "Farmer", 6.1},
+    {"f_orig_knight", "Knight", 6.35},
+    {"f_orig_viking", "Viking", 6.65},
+    {"f_orig_gamer", "Gamer", 6.95},
+    {"f_orig_musician", "Musician", 7.25},
+    {"f_orig_graduate", "Graduate", 7.6},
+    {"f_orig_magician", "Magician", 8.0},
+    {"f_orig_stuntman", "Stuntman", 8.5},
+    {"f_orig_tiger", "Tiger", 9.0},
+    {"f_orig_champion", "Champion", 9.6},
+    {"f_orig_crimson_demon", "Crimson Demon", 1100},
+    {"f_orig_abyssal_demon", "Abyssal Demon", 2100},
+    {"f_orig_phantom_demon", "Phantom Demon", 3100},
+    {"f_orig_inferno_demon", "Inferno Demon", 4100},
+    {"f_orig_glacial_demon", "Glacial Demon", 5100},
+    {"f_orig_radiant_demon", "Radiant Demon", 6100},
+    {"f_orig_vortex_demon", "Vortex Demon", 7100},
+    {"f_orig_plague_demon", "Plague Demon", 8100},
+    {"f_orig_titan_demon", "Titan Demon", 9100},
+    {"f_orig_nova_demon", "Nova Demon", 10100},
+    {"f_orig_wraith_demon", "Wraith Demon", 11100},
+    {"f_orig_magnetic_demon", "Magnetic Demon", 12100},
+    {"f_orig_sapphire_demon", "Sapphire Demon", 13100},
+    {"f_orig_toxin_demon", "Toxin Demon", 14100},
+    {"f_orig_scarlet_demon", "Scarlet Demon", 15100},
+    {"f_orig_tempest_demon", "Tempest Demon", 16100},
+    {"f_orig_void_demon", "Void Demon", 17100},
+    {"f_orig_ruby_demon", "Ruby Demon", 18100},
+    {"f_orig_emerald_demon", "Emerald Demon", 19100},
+    {"f_orig_onyx_demon", "Onyx Demon", 20100},
+    {"f_orig_blaze_demon", "Blaze Demon", 21100},
+    {"f_orig_thunder_demon", "Thunder Demon", 22100},
+    {"f_orig_shadow_demon", "Shadow Demon", 23100},
+    {"f_orig_bone_demon", "Bone Demon", 24100},
+    {"f_orig_rust_demon", "Rust Demon", 25100},
+    {"f_orig_coral_demon", "Coral Demon", 26100},
+    {"f_orig_violet_demon", "Violet Demon", 27100},
+    {"f_orig_amber_demon", "Amber Demon", 28100},
+    {"f_orig_cobalt_demon", "Cobalt Demon", 29100},
+    {"f_orig_jade_demon", "Jade Demon", 30100},
+    {"f_orig_neon_demon", "Neon Demon", 31100},
+    {"f_orig_quartz_demon", "Quartz Demon", 32100},
+    {"f_orig_hollow_demon", "Hollow Demon", 33100},
+    {"f_orig_feral_demon", "Feral Demon", 34100},
+    {"f_orig_savage_demon", "Savage Demon", 35100},
+    {"f_orig_ancient_demon", "Ancient Demon", 36100},
+    {"f_orig_cursed_demon", "Cursed Demon", 37100},
+    {"f_orig_molten_demon", "Molten Demon", 38100},
+    {"f_orig_lunar_demon", "Lunar Demon", 39100},
+    {"f_orig_solar_demon", "Solar Demon", 40100},
+    {"f_orig_astral_demon", "Astral Demon", 41100},
+    {"f_orig_chaos_demon", "Chaos Demon", 42100},
+    {"f_orig_ruin_demon", "Ruin Demon", 43100},
+    {"f_orig_havoc_demon", "Havoc Demon", 44100},
+    {"f_orig_dread_demon", "Dread Demon", 45100},
+    {"f_orig_nightmare_demon", "Nightmare Demon", 46100},
+    {"f_orig_oblivion_demon", "Oblivion Demon", 47100},
+    {"f_orig_ragnarok_demon", "Ragnarok Demon", 48100},
+    {"f_orig_apocalypse_demon", "Apocalypse Demon", 49100},
+    {"f_orig_eternal_demon", "Eternal Demon", 50100},
     {"f_orig_solver", "Solver", 300000000},
     {"f_orig_absolute_end", "Absolute End", 500000000},
     {"f_orig_cozy", "Cozy", 1.1},
@@ -496,10 +596,21 @@ inline int unratedFaceIndex() {
     return -1;
 }
 
-// The face a rated level gets when nothing else picks one. Demon levels only get
-// demon faces, other levels get the rest under 10 stars. The same level
-// always gets the same face. Level-specific faces and God are left out.
-inline int autoFaceIndex(int levelID, bool demon) {
+// 0 = not a demon, 1 = demon below extreme, 2 = extreme demon. A face is
+// extreme if it is a demon face named "extreme" or worth 1000 stars or more.
+// God is treated as extreme too.
+inline int faceTier(Face const& face) {
+    if (face.stars <= 0) return 2;
+    if (!isDemonFace(face)) return 0;
+    std::string name = face.name;
+    bool extreme = face.stars >= 1000 || name.find("Extreme") != std::string::npos;
+    return extreme ? 2 : 1;
+}
+
+// The face a rated level gets when nothing else picks one. It always matches
+// the level's tier. The same level always gets the same face. Level-specific
+// faces and God are left out.
+inline int autoFaceIndex(int levelID, int tier) {
     std::vector<int> pool;
     int index = 0;
     for (auto const& face : kFaces) {
@@ -507,7 +618,7 @@ inline int autoFaceIndex(int levelID, bool demon) {
         for (auto const& entry : kDefaultFaces) {
             if (std::string_view(entry.file) == face.file) reserved = true;
         }
-        bool fits = demon ? isDemonFace(face) : !isDemonFace(face) && face.stars < 10;
+        bool fits = faceTier(face) == tier && (tier > 0 || face.stars < 10);
         if (!reserved && fits) pool.push_back(index);
         ++index;
     }
@@ -538,17 +649,13 @@ inline char const* namedFace(std::string name, std::string creator) {
     return nullptr;
 }
 
-// For the "?" screen: a face with no levels gets one page of rated levels.
-// Demon faces page through demons, the others through easy to insane levels.
-inline bool linksDemons(Face const& face) {
-    return face.stars <= 0 || isDemonFace(face);
-}
-
+// For the "?" screen: a face with no levels gets one page of rated levels
+// of its own tier.
 // Each face takes a different page, so two faces do not share levels.
 inline int linkPage(int faceIndex) {
     int page = 0;
     for (int i = 0; i < faceIndex; ++i) {
-        if (linksDemons(kFaces[i]) == linksDemons(kFaces[faceIndex])) ++page;
+        if (faceTier(kFaces[i]) == faceTier(kFaces[faceIndex])) ++page;
     }
     return page;
 }
