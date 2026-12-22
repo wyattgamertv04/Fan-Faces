@@ -25,6 +25,12 @@ namespace {
     int chosenFace(int levelID) {
         if (levelID <= 0) return -1;
         auto saved = Mod::get()->getSavedValue<std::string>(key(levelID));
+        if (saved.empty()) {
+            // Nothing picked. "GD face" saves "none", which skips this.
+            for (auto const& entry : kDefaultFaces) {
+                if (entry.levelID == levelID) saved = entry.file;
+            }
+        }
         for (int i = 0; i < kCount; ++i) {
             if (saved == kFaces[i].file) return i;
         }
@@ -94,7 +100,7 @@ namespace {
 
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
-    void applyFace(CCSprite* original, int levelID, CCNode* gdStar, CCNode* gdAmount) {
+    void applyFace(CCSprite* original, int levelID, bool demon, CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
         setHidden(gdStar, false);
@@ -104,9 +110,18 @@ namespace {
             original->setOpacity(255);
         }
         int index = chosenFace(levelID);
+        bool picked = index >= 0;
+        // Every other online level, unless "GD face" was chosen for it.
+        if (!picked && levelID > 0 && Mod::get()->getSettingValue<bool>("auto-faces")
+            && Mod::get()->getSavedValue<std::string>(key(levelID)) != "none") {
+            index = autoFaceIndex(levelID, demon);
+        }
         if (index < 0) return;
         auto face = faceSprite(index);
         if (!face) return;  // missing image: keep GD's face
+        // So default faces are listed and counted once you have seen them.
+        // Automatic faces are not counted, or scrolling would add up stars.
+        if (picked) rememberLevel(levelID, true);
 
         auto size = original->getContentSize();
         auto own = face->getContentSize();
@@ -211,7 +226,7 @@ namespace {
 
         void choose(std::string const& file, char const* message) {
             Mod::get()->setSavedValue<std::string>(key(m_levelID), file);
-            rememberLevel(m_levelID, !file.empty());
+            rememberLevel(m_levelID, file != "none");
             m_onChange();
             Notification::create(message)->show();
             this->onClose(nullptr);
@@ -246,7 +261,7 @@ namespace {
             auto const& face = kFaces[sender->getTag()];
             this->choose(face.file, face.name);
         }
-        void onReset(CCObject*) { this->choose("", "Using GD's face"); }
+        void onReset(CCObject*) { this->choose("none", "Using GD's face"); }
     };
 }
 
@@ -283,7 +298,8 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
 
     void showFace() {
         if (!m_level) return;
-        applyFace(m_difficultySprite, m_level->m_levelID.value(), m_starsIcon, m_starsLabel);
+        applyFace(m_difficultySprite, m_level->m_levelID.value(),
+            m_level->m_stars.value() >= 10, m_starsIcon, m_starsLabel);
     }
 
     void onChooseFace(CCObject*) {
@@ -305,7 +321,7 @@ class $modify(FaceLevelCell, LevelCell) {
         if (!m_level || !m_mainLayer) return;
         auto sprite = typeinfo_cast<CCSprite*>(
             m_mainLayer->getChildByIDRecursive("difficulty-sprite"));
-        applyFace(sprite, m_level->m_levelID.value(),
+        applyFace(sprite, m_level->m_levelID.value(), m_level->m_stars.value() >= 10,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
             m_mainLayer->getChildByIDRecursive("stars-label"));
     }

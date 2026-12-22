@@ -6,9 +6,9 @@
     },
     "id": "wyattgamertv.fanfaces",
     "name": "Fan Faces",
-    "version": "v0.6.0",
+    "version": "v0.12.0",
     "developer": "WyattGamerTV",
-    "description": "Pick a fan-made difficulty face for any online level.",
+    "description": "Fan-made difficulty faces on every online level.",
     "dependencies": {
         "geode.node-ids": ">=v1.20.0",
         "capeling.garage-stats-menu": ">=v2.0.0"
@@ -19,6 +19,12 @@
         ]
     },
     "settings": {
+        "auto-faces": {
+            "type": "bool",
+            "name": "Faces on every level",
+            "description": "Give every online level a fan face. Demons get the faces worth 10 stars or more.",
+            "default": true
+        },
         "god-stars": {
             "type": "int",
             "name": "God stars",

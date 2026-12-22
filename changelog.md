@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.12.0
+- Every online level gets a face automatically (can be turned off)
+- NC Demon face for Nine Circles
+
+## v0.11.0
+- Tartarus gets its own face automatically
+
+## v0.10.0
+- Artemis 13 gets its own face automatically
+
+## v0.9.0
+- GRIEF gets its own face automatically
+
+## v0.8.0
+- Slaughterhouse and Silent clubstep get their own faces automatically
+
+## v0.7.0
+- 20 new original faces
+
 ## v0.6.0
 - Every face has its own stars
 

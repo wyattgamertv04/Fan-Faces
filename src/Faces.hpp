@@ -1,4 +1,7 @@
 #pragma once
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 // One entry per image in resources/: {file name without .png, shown name, stars}
 // Stars are for looks only. 0 means "use the God stars setting".
@@ -28,6 +31,32 @@ inline constexpr Face kFaces[] = {
     {"f_orig_event_horizon", "Event Horizon", 100000000},
     {"f_orig_void", "The Void", 250000000},
     {"f_orig_genesis", "Genesis", 500000000},
+    {"f_orig_slaughterhouse", "Slaughterhouse", 600000000},
+    {"f_orig_silent", "Silent", 400000000},
+    {"f_orig_grief", "GRIEF", 900000000},
+    {"f_orig_artemis", "Artemis 13", 850000000},
+    {"f_orig_tartarus", "Tartarus", 550000000},
+    {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_sleepy", "Sleepy", 1.5},
+    {"f_orig_minty", "Minty", 2.5},
+    {"f_orig_bubbly", "Bubbly", 3.5},
+    {"f_orig_nervous", "Nervous", 5},
+    {"f_orig_grumpy", "Grumpy", 7},
+    {"f_orig_toxic", "Toxic", 13},
+    {"f_orig_lava", "Lava Demon", 18},
+    {"f_orig_storm", "Storm", 25},
+    {"f_orig_crystal", "Crystal", 35},
+    {"f_orig_pumpkin", "Pumpkin", 40},
+    {"f_orig_ghost", "Ghost", 60},
+    {"f_orig_skull", "Skull Demon", 80},
+    {"f_orig_mecha", "Mecha", 150},
+    {"f_orig_glitch", "Glitch", 404},
+    {"f_orig_royal", "Royal Demon", 5000},
+    {"f_orig_king", "Demon King", 25000},
+    {"f_orig_rainbow", "Rainbow", 750000},
+    {"f_orig_phoenix", "Phoenix", 3000000},
+    {"f_orig_eclipse", "Eclipse", 75000000},
+    {"f_orig_cosmos", "Cosmos Eye", 750000000},
     {"f_10_1_ridiculous", "10.1 Ridiculous", 10.1},
     {"f_10_2_frightening", "10.2 Frightening", 10.2},
     {"f_10_3_ballistic", "10.3 Ballistic", 10.3},
@@ -363,3 +392,35 @@ inline constexpr Face kFaces[] = {
     {"f_zen_peaceful", "Zen Peaceful", 5},
     {"f_zombile", "Zombile", 5},
 };
+
+// Levels that get a face without you picking one.
+struct DefaultFace { int levelID; char const* file; };
+
+inline constexpr DefaultFace kDefaultFaces[] = {
+    {27690100, "f_orig_slaughterhouse"},  // Slaughterhouse by icedcave
+    {4125776, "f_orig_silent"},           // Silent clubstep by TheRealSailent
+    {149992717, "f_orig_grief"},          // GRIEF by icedcave
+    {148598469, "f_orig_artemis"},        // Artemis 13 by mvngo
+    {59075347, "f_orig_tartarus"},        // Tartarus, Dolphy's upload
+    {4284013, "f_orig_nc_demon"},         // Nine Circles by Zobros
+};
+
+// The face a level gets when nothing else picks one. Demons draw from the
+// faces worth 10 stars or more, other levels from the rest. The same level
+// always gets the same face. Level-specific faces and God are left out.
+inline int autoFaceIndex(int levelID, bool demon) {
+    std::vector<int> pool;
+    int index = 0;
+    for (auto const& face : kFaces) {
+        bool reserved = face.stars <= 0;
+        for (auto const& entry : kDefaultFaces) {
+            if (std::string_view(entry.file) == face.file) reserved = true;
+        }
+        if (!reserved && (face.stars >= 10) == demon) pool.push_back(index);
+        ++index;
+    }
+    if (pool.empty()) return -1;
+    // Scramble the ID so neighbouring levels do not get neighbouring faces.
+    auto mixed = static_cast<std::uint32_t>(levelID) * 2654435761u;
+    return pool[(mixed >> 8) % pool.size()];
+}
