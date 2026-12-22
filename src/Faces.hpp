@@ -39,6 +39,28 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_thinking_space_1", "Thinking Space", 160000000},
+    {"f_orig_future_funk", "Future Funk", 150},
+    {"f_orig_future_funk_2", "Future Funk II", 250},
+    {"f_orig_comfortable", "Comfortable", 1.65},
+    {"f_orig_godly", "Godly", 1.085},
+    {"f_orig_nullscapes", "Nullscapes", 550000000},
+    {"f_orig_shardscapes", "Shardscapes", 130000000},
+    {"f_orig_limbo", "LIMBO", 180000000},
+    {"f_orig_kyouki", "Kyouki", 350000000},
+    {"f_orig_kocmoc", "KOCMOC", 300000000},
+    {"f_orig_congregation", "Congregation", 90000000},
+    {"f_orig_kenos", "Kenos", 75000000},
+    {"f_orig_aftermath", "aftermath", 40000000},
+    {"f_orig_allegiance", "Allegiance", 30000000},
+    {"f_orig_the_nightmare", "The Nightmare", 40},
+    {"f_orig_jawbreaker", "Jawbreaker", 60},
+    {"f_orig_windy_landscape", "Windy Landscape", 80},
+    {"f_orig_tranquill", "Tranquill", 1.15},
+    {"f_orig_ausy", "Ausy", 1.01},
+    {"f_orig_buggy_auto", "Buggy Auto", -2},  // worth 0 stars
+    {"f_orig_acuto", "AcUtO", -1},  // stars show as -??
+    {"f_orig_broken_auto", "Broken Auto", -99},
     {"f_orig_superhatemeworld", "SUPERHATEMEWORLD", 200000000},
     {"f_orig_cat_planet", "Cat Planet", 70000000},
     {"f_orig_stellar_night", "Stellar Night", 150000000},
@@ -655,6 +677,21 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {148598469, "f_orig_artemis"},        // Artemis 13 by mvngo
     {59075347, "f_orig_tartarus"},        // Tartarus, Dolphy's upload
     {4284013, "f_orig_nc_demon"},         // Nine Circles by Zobros
+    {54953085, "f_orig_thinking_space_1"},// Thinking Space by HidekiX
+    {44062068, "f_orig_future_funk"},     // Future Funk by JonathanGD
+    {59626284, "f_orig_future_funk_2"},   // Future Funk II by JonathanGD
+    {109780665, "f_orig_nullscapes"},     // Nullscapes by ItzKiba
+    {79997992, "f_orig_shardscapes"},     // Shardscapes by ItzKiba
+    {86084399, "f_orig_limbo"},            // LIMBO by MindCap
+    {86018142, "f_orig_kyouki"},           // Kyouki by Demishio
+    {87665224, "f_orig_kocmoc"},           // KOCMOC by cherryteam
+    {68668045, "f_orig_congregation"},     // Congregation by Presta
+    {58673581, "f_orig_kenos"},            // Kenos by npesta
+    {25610878, "f_orig_aftermath"},        // aftermath by Satcho
+    {20761188, "f_orig_allegiance"},       // Allegiance by nikroplays
+    {13519, "f_orig_the_nightmare"},       // The Nightmare by Jax
+    {6939821, "f_orig_jawbreaker"},        // Jawbreaker by ZenthicAlpha
+    {4957691, "f_orig_windy_landscape"},   // Windy Landscape by WOOGI1411
     {57571983, "f_orig_superhatemeworld"}, // SUPERHATEMEWORLD by icedcave
     {84766628, "f_orig_cat_planet"},      // Cat Planet by IcEDCave
     {83244159, "f_orig_stellar_night"},   // Stellar Night by icedcave
@@ -708,7 +745,7 @@ inline int unratedFaceIndex() {
 // extreme if it is a demon face named "extreme" or worth 1000 stars or more.
 // God is treated as extreme too.
 inline int faceTier(Face const& face) {
-    if (face.stars <= 0) return 2;
+    if (face.stars == 0) return 2;
     if (!isDemonFace(face)) return 0;
     std::string name = face.name;
     bool extreme = face.stars >= 1000 || name.find("Extreme") != std::string::npos;
@@ -717,7 +754,11 @@ inline int faceTier(Face const& face) {
 
 // Demon, extreme and auto faces never go on unrated levels.
 inline bool ratedOnly(Face const& face) {
-    if (isDemonFace(face) || std::string_view(face.file) == "f_orig_auto") return true;
+    if (isDemonFace(face) || std::string_view(face.file) == "f_orig_auto"
+        || std::string_view(face.file) == "f_orig_broken_auto"
+        || std::string_view(face.file) == "f_orig_acuto"
+        || std::string_view(face.file) == "f_orig_buggy_auto"
+        || std::string_view(face.file) == "f_orig_ausy") return true;
     std::string name = face.name;
     for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     return name.find("extreme") != std::string::npos

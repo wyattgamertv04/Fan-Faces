@@ -61,11 +61,19 @@ namespace {
         if (n >= 1e9) return fmt::format("{:.4g}B", n / 1e9);
         if (n >= 1e6) return fmt::format("{:.4g}M", n / 1e6);
         if (n >= 1e4) return fmt::format("{:.4g}K", n / 1e3);
-        return fmt::format("{:g}", std::round(n * 100) / 100);
+        return fmt::format("{:g}", std::round(n * 1000) / 1000);
+    }
+
+    // AcUtO's amount is unknown: it shows as -?? and counts as nothing.
+    bool unknownStars(int index) {
+        return std::string(kFaces[index].file) == "f_orig_acuto";
     }
 
     double starsFor(int index) {
-        if (kFaces[index].stars > 0) return kFaces[index].stars;
+        // A plain 0 in the list means God, so Buggy Auto is handled here.
+        if (unknownStars(index)
+            || std::string(kFaces[index].file) == "f_orig_buggy_auto") return 0;
+        if (kFaces[index].stars != 0) return kFaces[index].stars;
         return static_cast<double>(Mod::get()->getSettingValue<int64_t>("god-stars"));
     }
 
@@ -92,7 +100,7 @@ namespace {
         auto name = fmt::format("{}/god_star.png", Mod::get()->getID());
         auto star = CCSprite::create(name.c_str());
         if (!star) return nullptr;
-        auto amount = shortNumber(starsFor(index));
+        auto amount = unknownStars(index) ? std::string("-??") : shortNumber(starsFor(index));
         auto label = CCLabelBMFont::create(amount.c_str(), "bigFont.fnt");
         label->limitLabelWidth(40.f, 0.35f, 0.1f);
         star->setScale(11.f / star->getContentSize().width);

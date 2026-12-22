@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.42.0
+- Thinking Space face
+
+## v0.41.0
+- Future Funk and Future Funk II faces
+
+## v0.40.0
+- Comfortable face (1.65 stars)
+
+## v0.39.0
+- Godly face (1.085 stars)
+
+## v0.38.0
+- Nullscapes and Shardscapes faces
+
+## v0.37.0
+- 10 more level faces: LIMBO, Kyouki, KOCMOC, Congregation, Kenos, aftermath, Allegiance, The Nightmare, Jawbreaker, Windy Landscape
+
+## v0.36.0
+- Tranquill face (1.15 stars)
+
+## v0.35.0
+- Ausy face (1.01 stars) for rated levels
+
+## v0.34.0
+- Buggy Auto face (0 stars), picked with the Face button on rated levels
+
+## v0.33.0
+- AcUtO face (-?? stars), picked with the Face button on rated levels
+
+## v0.32.0
+- Broken Auto face (-99 stars), picked with the Face button on rated levels
+
 ## v0.31.1
 - Demon and Auto faces are for rated levels only
 
