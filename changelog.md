@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.21.0
+- Faces are now the size of GD's own
+
 ## v0.20.0
 - Every face on the ? screen now opens levels
 

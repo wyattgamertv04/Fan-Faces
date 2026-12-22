@@ -119,12 +119,9 @@ namespace {
             node->getParent()->convertToWorldSpace(node->getPosition()));
     }
 
-    // The width of GD's round Normal face, so ours are all the same size.
-    float roundFaceWidth(CCSprite* original) {
-        auto frame = CCSpriteFrameCache::sharedSpriteFrameCache()
-            ->spriteFrameByName("difficulty_02_btn2.png");
-        return frame ? frame->getOriginalSize().width : original->getContentSize().width;
-    }
+    // How wide the round part of every face is, in GD's points. Decorations
+    // such as horns and spikes stick out past it.
+    constexpr float kFaceWidth = 34.f;
 
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
@@ -155,7 +152,7 @@ namespace {
         if (picked) rememberLevel(levelID, true);
 
         auto size = original->getContentSize();
-        float width = roundFaceWidth(original);
+        float width = std::min(kFaceWidth, original->getContentSize().width);
         // The body is 180 px of each 300 px image.
         face->setScale(width * 300.f / 180.f / face->getContentSize().width);
         // Some frames have the difficulty's name under the face.
