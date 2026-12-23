@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.52.0
+- Level lists no longer show face names (they overlapped the faces). Level pages still do
+- Numbers are no longer shown in face names
+
+## v0.51.0
+- Redrew Stiff: plain red mad face
+
+## v0.50.0
+- New baby face: Noob (1.1 stars)
+
+## v0.49.0
+- New faces: Beginner (2.1 stars) and Stiff (6.1 stars)
+
+## v0.48.0
+- The new Insane and Doom faces all look angry now
+
+## v0.47.0
+- 16 new faces: Insane (7 to 8 stars) and Doom (8 to 9 stars)
+
+## v0.46.0
+- 18 new faces: 10 Hard (4 stars), 8 Harder (5 to 6 stars)
+
+## v0.45.0
+- 24 new faces: 8 Heavenly (1 to 1.5 stars), 8 Easy (2 stars), 8 Normal (3 stars)
+
 ## v0.44.0
 - Beaten levels now add their face's amount to your normal star and moon counters (icon kit and your profile)
 - This replaces the separate fan star counter

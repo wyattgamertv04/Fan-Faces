@@ -229,10 +229,22 @@ namespace {
         label->setString(text.c_str());
     }
 
+    // "2.45 Natural" is shown as "Natural".
+    std::string shownName(std::string_view name) {
+        std::size_t i = 0;
+        bool decimal = false;
+        while (i < name.size() && ((name[i] >= '0' && name[i] <= '9') || name[i] == '.')) {
+            decimal = decimal || name[i] == '.';
+            ++i;
+        }
+        if (decimal && i < name.size() && name[i] == ' ') name.remove_prefix(i + 1);
+        return std::string(name);
+    }
+
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
     void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
-                   CCNode* gdStar, CCNode* gdAmount) {
+                   CCNode* gdStar, CCNode* gdAmount, bool showName = true) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
         if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
@@ -289,6 +301,9 @@ namespace {
             setHidden(gdAmount, true);
         }
 
+        // Level lists show no name: it did not stay under the face there.
+        if (!showName) return;
+
         // The name goes under the stars, and under the coins if there are any.
         for (int i = 1; root && i <= 3; ++i) {
             auto coin = root->getChildByIDRecursive(fmt::format("coin-icon-{}", i));
@@ -297,7 +312,7 @@ namespace {
             if (std::abs(at.x - x) > width || at.y >= y) continue;
             bottom = std::min(bottom, at.y - coin->getScaledContentSize().height / 2);
         }
-        auto name = CCLabelBMFont::create(kFaces[index].name, "bigFont.fnt");
+        auto name = CCLabelBMFont::create(shownName(kFaces[index].name).c_str(), "bigFont.fnt");
         name->limitLabelWidth(width * 1.6f, 0.3f, 0.1f);
         name->setAnchorPoint({0.5f, 1.f});
         name->setPosition({x, bottom - 1.f});
@@ -467,7 +482,7 @@ namespace {
                 Notification::create("Demon and Auto faces are for rated levels only")->show();
                 return;
             }
-            this->choose(face.file, face.name);
+            this->choose(face.file, shownName(face.name).c_str());
         }
         void onReset(CCObject*) { this->choose("none", "Using GD's face"); }
     };
@@ -538,7 +553,7 @@ class $modify(FaceLevelCell, LevelCell) {
             levelTier(m_level),
             m_mainLayer,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
-            m_mainLayer->getChildByIDRecursive("stars-label"));
+            m_mainLayer->getChildByIDRecursive("stars-label"), false);
     }
 };
 
