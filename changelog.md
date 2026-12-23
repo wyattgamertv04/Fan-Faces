@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.64.0
+- Casual, Tough and Cruel now use the More Difficulties art (by Uproxide, with permission)
+
+## v0.63.0
+- Noob now uses its creator's face, with their permission
+
+## v0.62.0
+- Beginner now uses its creator's face, with their permission
+
+## v0.61.0
+- Stiff now uses its creator's red face, with their permission
+
+## v0.60.0
+- New Moonlight face. Sunshine and Moonlight by Unzor get their faces automatically
+
+## v0.59.0
+- 10 new level faces: Trueffet, Esfera, Oblivion, Promethean, Fragile, Hard Machine, Keres, Tempered Steel, Shukketsu, Terminal Rampancy
+
+## v0.58.0
+- On level pages the name sits right under the face, like GD, with "Demon" on its own line
+
 ## v0.57.0
 - 30 demon faces from Demons In Between (MIT), textures by Krintop
 - New Casual, Tough and Cruel faces

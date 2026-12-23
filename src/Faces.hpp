@@ -39,6 +39,17 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    {"f_orig_moonlight", "Moonlight", 4.15},
+    {"f_orig_trueffet", "Trueffet", 220000000},
+    {"f_orig_esfera", "Esfera", 210000000},
+    {"f_orig_oblivion", "Oblivion", 160000000},
+    {"f_orig_promethean", "Promethean", 260000000},
+    {"f_orig_fragile", "Fragile", 150000000},
+    {"f_orig_hard_machine", "Hard Machine", 140000000},
+    {"f_orig_keres", "Keres", 170000000},
+    {"f_orig_tempered_steel", "Tempered Steel", 130000000},
+    {"f_orig_shukketsu", "Shukketsu", 230000000},
+    {"f_orig_terminal_rampancy", "Terminal Rampancy", 240000000},
     // Art from Demons In Between (MIT), see THIRD-PARTY.md.
     {"f_dib_01", "Free Demon", 10},
     {"f_dib_02", "Peaceful Demon", 10},
@@ -814,6 +825,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {37456092, "f_orig_digital_descent"},  // Digital Descent
     {10565740, "f_orig_bloodbath"},  // Bloodbath
     {3979721, "f_orig_cataclysm"},  // Cataclysm
+    {60679881, "f_orig_moonlight"},  // Moonlight by Unzor
     {814678, "f_orig_icdx"},  // ICE Carbon Diablo X
 };
 
@@ -903,6 +915,18 @@ struct NamedFace { char const* level; char const* creator; char const* file; };
 
 inline constexpr NamedFace kNamedFaces[] = {
     {"solver", "maxdash", "f_orig_solver"},
+    {"sunshine", "unzor", "f_orig_sunshine"},
+    {"moonlight", "unzor", "f_orig_moonlight"},
+    {"trueffet", "syqual", "f_orig_trueffet"},
+    {"esfera", "syqual", "f_orig_esfera"},
+    {"oblivion", "dice88", "f_orig_oblivion"},
+    {"promethean", "endlevel", "f_orig_promethean"},
+    {"fragile", "endlevel", "f_orig_fragile"},
+    {"hard machine", "komp", "f_orig_hard_machine"},
+    {"keres", "itshybrid", "f_orig_keres"},
+    {"tempered steel", "itshybrid", "f_orig_tempered_steel"},
+    {"shukketsu", "yuko", "f_orig_shukketsu"},
+    {"terminal rampancy", "xyriak", "f_orig_terminal_rampancy"},
     {"absolute end", "maxdash", "f_orig_absolute_end"},
 };
 

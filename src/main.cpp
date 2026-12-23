@@ -250,7 +250,7 @@ namespace {
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
     void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
-                   CCNode* gdStar, CCNode* gdAmount) {
+                   CCNode* gdStar, CCNode* gdAmount, bool levelPage = false) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
         if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
@@ -307,14 +307,20 @@ namespace {
         }
 
         // The name goes under the stars, and under the coins if there are any.
-        for (int i = 1; root && i <= 3; ++i) {
+        // The level page leaves room between the face and the stars, as GD does.
+        if (levelPage) bottom = y - width / 2 - 3.f;
+        for (int i = 1; !levelPage && root && i <= 3; ++i) {
             auto coin = root->getChildByIDRecursive(fmt::format("coin-icon-{}", i));
             if (!coin || !coin->getParent() || !coin->isVisible()) continue;
             auto at = pointIn(original, coin);
             if (std::abs(at.x - x) > width || at.y >= y) continue;
             bottom = std::min(bottom, at.y - coin->getScaledContentSize().height / 2);
         }
-        auto name = CCLabelBMFont::create(shownName(kFaces[index].name).c_str(), "bigFont.fnt");
+        auto text = shownName(kFaces[index].name);
+        // Like GD, "Demon" goes on its own line on the level page.
+        if (levelPage && text.ends_with(" Demon")) text[text.size() - 6] = '\n';
+        auto name = CCLabelBMFont::create(text.c_str(), "bigFont.fnt");
+        name->setAlignment(kCCTextAlignmentCenter);
         // Same letter size as GD's "Insane", which is 1.26 faces wide. Long
         // names shrink so they stay inside the list.
         auto like = CCLabelBMFont::create("Insane", "bigFont.fnt");
@@ -535,7 +541,7 @@ class $modify(FaceInfoLayer, LevelInfoLayer) {
         if (m_level->m_normalPercent.value() >= 100) earn(m_level);
         applyFace(m_difficultySprite, m_level->m_levelID.value(),
             m_level->m_stars.value(), levelTier(m_level), this,
-            m_starsIcon, m_starsLabel);
+            m_starsIcon, m_starsLabel, true);
     }
 
     void onChooseFace(CCObject*) {
