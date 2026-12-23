@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.55.0
+- Names are bigger, the same letter size and spot as GD's own "Insane"
+
+## v0.54.0
+- Names are back in level lists, attached under the face
+- Numbers are also removed from the end of names
+
+## v0.53.0
+- Faces with a negative amount no longer show stars or moons flying in when you win
+
 ## v0.52.0
 - Level lists no longer show face names (they overlapped the faces). Level pages still do
 - Numbers are no longer shown in face names

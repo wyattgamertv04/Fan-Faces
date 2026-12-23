@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/CurrencyRewardLayer.hpp>
 #include <Geode/modify/EndLevelLayer.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
 #include <Geode/modify/LevelBrowserLayer.hpp>
@@ -229,22 +230,27 @@ namespace {
         label->setString(text.c_str());
     }
 
-    // "2.45 Natural" is shown as "Natural".
+    // Decimal numbers are not shown: "2.45 Natural" and "Neutral 3,3" lose theirs.
     std::string shownName(std::string_view name) {
-        std::size_t i = 0;
-        bool decimal = false;
-        while (i < name.size() && ((name[i] >= '0' && name[i] <= '9') || name[i] == '.')) {
-            decimal = decimal || name[i] == '.';
-            ++i;
+        auto isNumber = [](std::string_view word) {
+            return word.find_first_not_of("0123456789.,") == std::string_view::npos
+                && word.find_first_of(".,") != std::string_view::npos;
+        };
+        auto first = name.find(' ');
+        if (first != std::string_view::npos && isNumber(name.substr(0, first))) {
+            name.remove_prefix(first + 1);
         }
-        if (decimal && i < name.size() && name[i] == ' ') name.remove_prefix(i + 1);
+        auto last = name.rfind(' ');
+        if (last != std::string_view::npos && isNumber(name.substr(last + 1))) {
+            name = name.substr(0, last);
+        }
         return std::string(name);
     }
 
     // Draws the pick on top of GD's face. GD's own face is only made
     // transparent, so the featured and epic rings around it stay.
     void applyFace(CCSprite* original, int levelID, int levelStars, int tier, CCNode* root,
-                   CCNode* gdStar, CCNode* gdAmount, bool showName = true) {
+                   CCNode* gdStar, CCNode* gdAmount) {
         if (!original) return;
         if (auto old = original->getChildByID("fan-stars"_spr)) old->removeFromParent();
         if (auto old = original->getChildByID("fan-name"_spr)) old->removeFromParent();
@@ -288,11 +294,10 @@ namespace {
             float gdY = pointIn(original, gdStar).y;
             if (gdY < y) starY = gdY;
         }
-        float bottom = starY - 6.f;
+        // With no stars the name sits right under the face, like GD's own.
+        float bottom = levelStars > 0 ? starY - 6.f : y - width / 2 - 4.f;
         // Unrated levels never show stars, like GD.
         CCNode* row = levelStars > 0 ? fanStars(index) : nullptr;
-        // With no stars (unrated), the name still takes the lower slot that
-        // rated levels use, instead of riding up against the face.
         if (row) {
             row->setPosition({x, starY});
             row->setID("fan-stars"_spr);
@@ -300,9 +305,6 @@ namespace {
             setHidden(gdStar, true);
             setHidden(gdAmount, true);
         }
-
-        // Level lists show no name: it did not stay under the face there.
-        if (!showName) return;
 
         // The name goes under the stars, and under the coins if there are any.
         for (int i = 1; root && i <= 3; ++i) {
@@ -313,11 +315,19 @@ namespace {
             bottom = std::min(bottom, at.y - coin->getScaledContentSize().height / 2);
         }
         auto name = CCLabelBMFont::create(shownName(kFaces[index].name).c_str(), "bigFont.fnt");
-        name->limitLabelWidth(width * 1.6f, 0.3f, 0.1f);
+        // Same letter size as GD's "Insane", which is 1.26 faces wide. Long
+        // names shrink so they stay inside the list.
+        auto like = CCLabelBMFont::create("Insane", "bigFont.fnt");
+        float scale = width * 1.26f / like->getContentSize().width;
+        name->limitLabelWidth(width * 1.6f, scale, 0.1f);
         name->setAnchorPoint({0.5f, 1.f});
-        name->setPosition({x, bottom - 1.f});
+        // The name belongs to the face picture, so the two cannot drift apart.
+        float faceScale = face->getScale();
+        auto picture = face->getContentSize();
+        name->setScale(name->getScale() / faceScale);
+        name->setPosition({picture.width / 2, picture.height / 2 + (bottom - 1.f - y) / faceScale});
         name->setID("fan-name"_spr);
-        original->addChild(name, 11);
+        face->addChild(name, 11);
     }
 
     class FacePopup : public geode::Popup {
@@ -553,12 +563,35 @@ class $modify(FaceLevelCell, LevelCell) {
             levelTier(m_level),
             m_mainLayer,
             m_mainLayer->getChildByIDRecursive("stars-icon"),
-            m_mainLayer->getChildByIDRecursive("stars-label"), false);
+            m_mainLayer->getChildByIDRecursive("stars-label"));
     }
 };
 
 // The reward on the level complete screen shows the face's amount. It is
 // only what you see: GD still gives, and saves, its normal stars.
+// A face with a negative amount must not show GD's stars flying into the counter.
+class $modify(FaceReward, CurrencyRewardLayer) {
+    bool init(int orbs, int stars, int moons, int diamonds, CurrencySpriteType demonKey,
+              int keyCount, CurrencySpriteType shardType, int shardsCount,
+              cocos2d::CCPoint position, CurrencyRewardType rewardType, float yOffset,
+              float time) {
+        auto play = PlayLayer::get();
+        if ((stars > 0 || moons > 0) && play && play->m_level) {
+            auto level = play->m_level;
+            claimByName(level);
+            bool picked = false;
+            int index = faceFor(level->m_levelID.value(), level->m_stars.value(),
+                                levelTier(level), picked);
+            if (index >= 0 && !unknownStars(index) && starsFor(index) < 0) {
+                stars = 0;
+                moons = 0;
+            }
+        }
+        return CurrencyRewardLayer::init(orbs, stars, moons, diamonds, demonKey, keyCount,
+            shardType, shardsCount, position, rewardType, yOffset, time);
+    }
+};
+
 class $modify(FaceEndLayer, EndLevelLayer) {
     static void onModify(auto& self) {
         if (!self.setHookPriorityAfterPost("EndLevelLayer::showLayer", "geode.node-ids")) {
