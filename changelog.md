@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.68.0
+- The Grandpa Demon face is back, under its own name
+
+## v0.67.0
+- Removed the Grandpa Demon face
+
+## v0.66.0
+- Proper names for the Heavenly faces and two faces that showed file names
+
+## v0.65.0
+- 14 Heavenly faces, used with their artist's permission
+
 ## v0.64.0
 - Casual, Tough and Cruel now use the More Difficulties art (by Uproxide, with permission)
 
