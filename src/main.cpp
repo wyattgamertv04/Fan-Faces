@@ -649,7 +649,13 @@ class $modify(FaceBrowserLayer, LevelBrowserLayer) {
         if (link && levels) {
             for (auto level : CCArrayExt<GJGameLevel*>(levels)) {
                 int id = level->m_levelID.value();
-                if (id <= 0 || chosenFace(id) >= 0) continue;
+                if (id <= 0) continue;
+                // A face an earlier "?" search gave can be replaced, since pages
+                // move when faces are added. Picked and beaten levels keep theirs.
+                auto earned = Mod::get()->getSavedValue<std::vector<int>>("earned-levels");
+                if (chosenFace(id) >= 0
+                    && (!Mod::get()->getSavedValue<bool>(linkedKey(id))
+                        || std::find(earned.begin(), earned.end(), id) != earned.end())) continue;
                 // Only rated levels of the face's own tier.
                 if (level->m_stars.value() <= 0 || levelTier(level) != tier) continue;
                 if (Mod::get()->getSavedValue<std::string>(key(id)) == "none") continue;

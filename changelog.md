@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.57.0
+- 30 demon faces from Demons In Between (MIT), textures by Krintop
+- New Casual, Tough and Cruel faces
+
+## v0.56.0
+- Tapping a face in the "?" screen no longer opens levels still wearing another face
+
 ## v0.55.0
 - Names are bigger, the same letter size and spot as GD's own "Insane"
 

@@ -39,6 +39,40 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    // Art from Demons In Between (MIT), see THIRD-PARTY.md.
+    {"f_dib_01", "Free Demon", 10},
+    {"f_dib_02", "Peaceful Demon", 10},
+    {"f_dib_03", "Simple Demon", 10},
+    {"f_dib_04", "Easy Demon", 10},
+    {"f_dib_05", "Casual Demon", 10},
+    {"f_dib_06", "Mild Demon", 10},
+    {"f_dib_07", "Medium Demon", 10},
+    {"f_dib_08", "Normal Demon", 10},
+    {"f_dib_09", "Moderate Demon", 10},
+    {"f_dib_10", "Tricky Demon", 10},
+    {"f_dib_11", "Hard Demon", 10},
+    {"f_dib_12", "Harder Demon", 10},
+    {"f_dib_13", "Tough Demon", 10},
+    {"f_dib_14", "Wild Demon", 10},
+    {"f_dib_15", "Insane Demon", 10},
+    {"f_dib_16", "Cruel Demon", 10},
+    {"f_dib_17", "Crazy Demon", 10},
+    {"f_dib_18", "Bizarre Demon", 10},
+    {"f_dib_19", "Brutal Demon", 10},
+    {"f_dib_20", "Extreme Demon", 10},
+    {"f_dib_21", "Radical Demon", 10},
+    {"f_dib_22", "Supreme Demon", 10},
+    {"f_dib_23", "Ultimate Demon", 10},
+    {"f_dib_24", "Horrendous Demon", 10},
+    {"f_dib_25", "Inhumane Demon", 10},
+    {"f_dib_26", "Slaughter Demon", 10},
+    {"f_dib_27", "Apocalyptic Demon", 10},
+    {"f_dib_28", "Divine Demon", 10},
+    {"f_dib_29", "Silent Demon", 10},
+    {"f_dib_30", "Infinite Demon", 10},
+    {"f_more_casual", "Casual", 4},
+    {"f_more_tough", "Tough", 7},
+    {"f_more_cruel", "Cruel", 9},
     {"f_orig_noob", "Noob", 1.1},
     {"f_orig_beginner", "Beginner", 2.1},
     {"f_orig_stiff", "Stiff", 6.1},
@@ -809,7 +843,10 @@ inline int faceTier(Face const& face) {
     if (face.stars == 0) return 2;
     if (!isDemonFace(face)) return 0;
     std::string name = face.name;
-    bool extreme = face.stars >= 1000 || name.find("Extreme") != std::string::npos;
+    // Demons In Between faces from its "Extreme Demon" (20) up are extremes.
+    std::string_view file = face.file;
+    bool extreme = face.stars >= 1000 || name.find("Extreme") != std::string::npos
+        || (file.substr(0, 6) == "f_dib_" && file >= "f_dib_20");
     return extreme ? 2 : 1;
 }
 
