@@ -102,6 +102,10 @@ inline constexpr Face kFaces[] = {
     {"f_hyper_26", "Hyperbolic Being", 0},
     {"f_hyper_27", "Hyperbolic Being", 0},
     {"f_hyper_28", "Hyperbolic Being", 0},
+    {"f_abducted", "Abducted", 3},
+    {"f_gdgr", "GDGR", 1},
+    {"f_duelo_maestro", "Duelo Maestro", 10},
+    {"f_quasar_demon", "Quasar Demon", 10},
     {"f_orig_winged_angel", "Winged Angel", 4500000000},  // humanly impossible levels
     {"f_jesus_01", "Jesus Tier 1", 5000000000},
     {"f_jesus_02", "Jesus Tier 2", 6000000000},
@@ -745,6 +749,12 @@ inline constexpr Face kFaces[] = {
     {"f_hard_angel_0", "Hard Angel 0", 1000000},
     {"f_harder", "Harder", 6},
     {"f_harder_with_alt_eyes", "Harder with alt eyes", 5},
+    {"f_harder_1", "Easy Harder", 5},
+    {"f_harder_2", "Medium Harder", 5},
+    {"f_harder_3", "Hard Harder", 5},
+    {"f_harder_4", "Harder Harder", 6},
+    {"f_harder_5", "Very Harder", 6},
+    {"f_harder_6", "Insane Harder", 6},
     {"f_hd_buffed_silent_demon", "HD Buffed Silent Demon", 10},
     {"f_hd_impossible_demon", "HD impossible demon", 10},
     {"f_hd_slient_demon", "HD slient demon", 10},
@@ -867,6 +877,11 @@ struct DefaultFace { int levelID; char const* file; };
 inline constexpr DefaultFace kDefaultFaces[] = {
     {27690100, "f_orig_slaughterhouse"},  // Slaughterhouse by icedcave
     {4125776, "f_orig_silent"},           // Silent clubstep by TheRealSailent
+    {70943049, "f_quasar_demon"}, // TON 618, Pooooooooooooch
+    {116270632, "f_abducted"}, // Abducted, vegtam
+    {117938378, "f_gdgr"}, // GDGR Music Video, LRH
+    {116791791, "f_gdgr"}, // GD GANGSTER RAP, BoomKitty
+    {23298409, "f_duelo_maestro"}, // Duelo Maestro, Nacho21
     {109110235, "f_jesus_10"}, // TPLL #1
     {91999995, "f_jesus_10"}, // TPLL #2
     {89933638, "f_jesus_10"}, // TPLL #3

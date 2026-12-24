@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.81.0
+- Quasar Demon face for the level TON 618
+
+## v0.80.0
+- Six more Harder faces
+
+## v0.79.0
+- Faces for Abducted, GDGR and Duelo Maestro
+
 ## v0.78.0
 - Jesus Tier faces for the top of the Theoretically Possible Levels List
 
