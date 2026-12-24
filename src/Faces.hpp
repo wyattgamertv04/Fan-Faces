@@ -109,6 +109,78 @@ inline constexpr Face kFaces[] = {
     {"f_injury", "i n j u r y", 10},
     {"f_grief_decorated", "GRIEF Decorated", 900000000},
     {"f_slaughterhouse_1p5", "Slaughterhouse 1p5", 1800000000},
+    {"f_lref_01", "Arcturus", 10},
+    {"f_lref_02", "Sonic Wave Infinity", 10},
+    {"f_lref_03", "Renevant", 10},
+    {"f_lref_04", "Ragnarok", 10},
+    {"f_lref_05", "Kowareta", 10},
+    {"f_lref_06", "The Yandere", 10},
+    {"f_lref_07", "Plasma Pulse Finale", 10},
+    {"f_lref_08", "Devil Vortex", 10},
+    {"f_lref_09", "Cadrega City", 10},
+    {"f_lref_10", "Artificial Ascent", 10},
+    {"f_lref_11", "Quantum Processing", 10},
+    {"f_lref_12", "Black Blizzard", 10},
+    {"f_lref_13", "The Hell Zone", 10},
+    {"f_lref_14", "Shock Therapy", 10},
+    {"f_lref_15", "Dolos", 10},
+    {"f_lref_16", "The Hell World", 10},
+    {"f_lref_17", "Athanatos", 10},
+    {"f_lref_18", "Phobos", 10},
+    {"f_lref_19", "Sakupen Hell", 10},
+    {"f_lref_20", "The Hell Factory", 10},
+    {"f_lref_21", "Conical Depression", 10},
+    {"f_lref_22", "Extinction", 10},
+    {"f_lref_23", "Retention", 10},
+    {"f_lref_24", "Red World Rebirth", 10},
+    {"f_lref_25", "HyperSonic", 10},
+    {"f_lref_26", "Niwa", 10},
+    {"f_lref_27", "Acu", 10},
+    {"f_lref_28", "Andromeda", 10},
+    {"f_lref_29", "Solar Flare", 10},
+    {"f_lref_30", "Jigsaw", 10},
+    {"f_lref_31", "Natural Disaster", 10},
+    {"f_lref_32", "Critical Heat", 10},
+    {"f_lref_33", "Lotus Flower", 10},
+    {"f_lref_34", "Coral Cave", 10},
+    {"f_lref_35", "Lucid Nightmares", 10},
+    {"f_nd_01", "Magma Demon", 10},
+    {"f_nd_02", "Glacier Demon", 10},
+    {"f_nd_03", "Toxic Demon", 10},
+    {"f_nd_04", "Whirlwind Demon", 10},
+    {"f_nd_05", "Trench Demon", 10},
+    {"f_nd_06", "Geode Demon", 10},
+    {"f_nd_07", "Clockwork Demon", 10},
+    {"f_nd_08", "Reef Demon", 10},
+    {"f_nd_09", "Sakura Demon", 10},
+    {"f_nd_10", "Marrow Demon", 10},
+    {"f_nd_11", "Umbral Demon", 10},
+    {"f_nd_12", "Solstice Demon", 10},
+    {"f_nd_13", "Crescent Demon", 10},
+    {"f_nd_14", "Nebula Demon", 10},
+    {"f_nd_15", "Corroded Demon", 10},
+    {"f_nd_16", "Laser Demon", 10},
+    {"f_nd_17", "Glitch Demon", 10},
+    {"f_nd_18", "Bramble Demon", 10},
+    {"f_nd_19", "Dune Demon", 10},
+    {"f_nd_20", "Bubblegum Demon", 10},
+    {"f_nd_21", "Inkblot Demon", 10},
+    {"f_nd_22", "Honey Demon", 10},
+    {"f_nd_23", "Basalt Demon", 10},
+    {"f_nd_24", "Blight Demon", 10},
+    {"f_nd_25", "Carnival Demon", 10},
+    {"f_nd_26", "Cyber Demon", 10},
+    {"f_nd_27", "Banshee Demon", 10},
+    {"f_nd_28", "Voltage Demon", 10},
+    {"f_nd_29", "Spore Demon", 10},
+    {"f_nd_30", "Prism Demon", 10},
+    {"f_nd_31", "Fossil Demon", 10},
+    {"f_nd_32", "Vampiric Demon", 10},
+    {"f_nd_33", "Frostfire Demon", 10},
+    {"f_nd_34", "Wyrm Demon", 10},
+    {"f_nd_35", "Overlord Demon", 10},
+    {"f_deimos_doggie", "Deimos (Doggie)", 10},
+    {"f_deimos_npesta", "Deimos (npesta)", 10},
     {"f_orig_winged_angel", "Winged Angel", 4500000000},  // humanly impossible levels
     {"f_jesus_01", "Jesus Tier 1", 5000000000},
     {"f_jesus_02", "Jesus Tier 2", 6000000000},
@@ -880,6 +952,32 @@ struct DefaultFace { int levelID; char const* file; };
 inline constexpr DefaultFace kDefaultFaces[] = {
     {27690100, "f_orig_slaughterhouse"},  // Slaughterhouse by icedcave
     {4125776, "f_orig_silent"},           // Silent clubstep by TheRealSailent
+    {93091893, "f_deimos_doggie"}, // Deimos, ItsHybrid, verified by Doggie
+    {55624478, "f_lref_04"}, // Ragnarok
+    {54615662, "f_lref_06"}, // The Yandere
+    {37255449, "f_lref_09"}, // Cadrega City
+    {38235367, "f_lref_11"}, // Quantum Processing
+    {34057654, "f_lref_12"}, // Black Blizzard
+    {22259203, "f_lref_13"}, // The Hell Zone
+    {57121503, "f_lref_14"}, // Shock Therapy
+    {58417850, "f_lref_15"}, // Dolos
+    {27904579, "f_lref_16"}, // The Hell World
+    {26133601, "f_lref_17"}, // Athanatos
+    {15265393, "f_lref_20"}, // The Hell Factory
+    {17711004, "f_lref_21"}, // Conical Depression
+    {50060092, "f_lref_22"}, // Extinction
+    {18697406, "f_lref_23"}, // Retention
+    {20077821, "f_lref_24"}, // Red World Rebirth
+    {30219145, "f_lref_25"}, // HyperSonic
+    {87425029, "f_lref_26"}, // Niwa
+    {61079355, "f_lref_27"}, // Acu
+    {114283297, "f_lref_28"}, // Andromeda
+    {90390075, "f_lref_29"}, // Solar Flare
+    {95031870, "f_lref_30"}, // Jigsaw
+    {107741051, "f_lref_31"}, // Natural Disaster
+    {88442157, "f_lref_32"}, // Critical Heat
+    {75813671, "f_lref_33"}, // Lotus Flower
+    {90891227, "f_lref_34"}, // Coral Cave
     {70943049, "f_quasar_demon"}, // TON 618, Pooooooooooooch
     {116270632, "f_abducted"}, // Abducted, vegtam
     {117938378, "f_gdgr"}, // GDGR Music Video, LRH
@@ -2881,7 +2979,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {127156357, "f_ill_07"}, // ILL #1498
     {110301293, "f_ill_07"}, // ILL #1499
     {135218831, "f_ill_07"}, // ILL #1500
-    {72315402, "f_ill_07"}, // ILL #1501
+    {72315402, "f_lref_01"}, // Arcturus
     {103459291, "f_ill_07"}, // ILL #1502
     {122114497, "f_ill_07"}, // ILL #1503
     {85215661, "f_ill_07"}, // ILL #1504
@@ -2896,7 +2994,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {149696767, "f_ill_07"}, // ILL #1513
     {65993404, "f_ill_07"}, // ILL #1514
     {94305159, "f_ill_07"}, // ILL #1515
-    {69685815, "f_ill_07"}, // ILL #1516
+    {69685815, "f_lref_02"}, // Sonic Wave Infinity
     {37551189, "f_ill_07"}, // ILL #1517
     {69135570, "f_ill_07"}, // ILL #1519
     {126113682, "f_ill_07"}, // ILL #1520
@@ -2979,7 +3077,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {114090622, "f_ill_06"}, // ILL #1604
     {17190074, "f_ill_06"}, // ILL #1605
     {55383142, "f_ill_06"}, // ILL #1606
-    {58161496, "f_ill_06"}, // ILL #1607
+    {58161496, "f_lref_03"}, // Renevant
     {73720870, "f_ill_06"}, // ILL #1609
     {74764660, "f_ill_06"}, // ILL #1611
     {56337646, "f_ill_06"}, // ILL #1612
@@ -3018,7 +3116,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {57649651, "f_ill_06"}, // ILL #1648
     {58501031, "f_ill_06"}, // ILL #1649
     {75080274, "f_ill_06"}, // ILL #1650
-    {52310333, "f_ill_06"}, // ILL #1651
+    {52310333, "f_lref_35"}, // Lucid Nightmares
     {76318223, "f_ill_06"}, // ILL #1652
     {67646275, "f_ill_06"}, // ILL #1653
     {57828784, "f_ill_06"}, // ILL #1654
@@ -3040,7 +3138,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {73439567, "f_ill_06"}, // ILL #1671
     {37247209, "f_ill_06"}, // ILL #1672
     {117275433, "f_ill_06"}, // ILL #1673
-    {52955167, "f_ill_06"}, // ILL #1674
+    {52955167, "f_deimos_npesta"}, // Deimos, EndLevel, verified by npesta
     {76264681, "f_ill_06"}, // ILL #1675
     {6296691, "f_ill_06"}, // ILL #1676
     {76019262, "f_ill_06"}, // ILL #1677
@@ -3051,7 +3149,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {29841521, "f_ill_05"}, // ILL #1682
     {50699777, "f_ill_05"}, // ILL #1683
     {82947940, "f_ill_05"}, // ILL #1684
-    {46763581, "f_ill_05"}, // ILL #1685
+    {46763581, "f_lref_05"}, // Kowareta
     {73869074, "f_ill_05"}, // ILL #1686
     {73640543, "f_ill_05"}, // ILL #1687
     {43405071, "f_ill_05"}, // ILL #1688
@@ -3069,7 +3167,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {52919433, "f_ill_05"}, // ILL #1700
     {87573378, "f_ill_05"}, // ILL #1701
     {73733653, "f_ill_05"}, // ILL #1702
-    {38655495, "f_ill_05"}, // ILL #1703
+    {38655495, "f_lref_07"}, // Plasma Pulse Finale
     {1692577, "f_ill_05"}, // ILL #1704
     {32670848, "f_ill_05"}, // ILL #1705
     {63594498, "f_ill_05"}, // ILL #1706
@@ -3129,7 +3227,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {5289002, "f_ill_05"}, // ILL #1763
     {141885902, "f_ill_05"}, // ILL #1764
     {15865988, "f_ill_05"}, // ILL #1765
-    {32969607, "f_ill_05"}, // ILL #1766
+    {32969607, "f_lref_08"}, // Devil Vortex
     {25445836, "f_ill_05"}, // ILL #1767
     {72900294, "f_ill_05"}, // ILL #1768
     {24234025, "f_ill_05"}, // ILL #1769
@@ -3148,7 +3246,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {126113675, "f_ill_05"}, // ILL #1783
     {93292011, "f_ill_05"}, // ILL #1784
     {16474026, "f_ill_05"}, // ILL #1785
-    {27122654, "f_ill_05"}, // ILL #1786
+    {27122654, "f_lref_10"}, // Artificial Ascent
     {39177823, "f_ill_05"}, // ILL #1787
     {13635355, "f_ill_05"}, // ILL #1788
     {7909461, "f_ill_05"}, // ILL #1789
@@ -3205,7 +3303,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {55260777, "f_ill_05"}, // ILL #1841
     {139099254, "f_ill_05"}, // ILL #1842
     {6692316, "f_ill_05"}, // ILL #1843
-    {19759411, "f_ill_05"}, // ILL #1844
+    {19759411, "f_lref_18"}, // Phobos
     {5950730, "f_ill_05"}, // ILL #1845
     {77154347, "f_ill_05"}, // ILL #1846
     {82450606, "f_ill_05"}, // ILL #1847
@@ -3222,7 +3320,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {90132845, "f_ill_05"}, // ILL #1858
     {76232543, "f_ill_05"}, // ILL #1859
     {6126068, "f_ill_05"}, // ILL #1860
-    {23262780, "f_ill_05"}, // ILL #1861
+    {23262780, "f_lref_19"}, // Sakupen Hell
     {131826373, "f_ill_05"}, // ILL #1862
     {18078445, "f_ill_05"}, // ILL #1863
     {149027, "f_ill_05"}, // ILL #1864

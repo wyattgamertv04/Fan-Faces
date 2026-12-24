@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.90.0
+- Faces for both Deimos levels
+
+## v0.89.0
+- 70 new demon faces: 35 themed on demon levels and 35 originals
+
+## v0.88.0
+- Tapping a face now lists unrated levels too (ILL and other impossible faces)
+
 ## v0.87.0
 - Slaughterhouse 1p5 has its own face
 

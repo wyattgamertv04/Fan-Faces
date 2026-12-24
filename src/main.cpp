@@ -512,7 +512,9 @@ namespace {
                 ids += std::to_string(id);
             }
             if (!ids.empty()) {
-                this->openSearch(GJSearchObject::create(SearchType::MapPackOnClick, ids));
+                // MapPackOnClick (type 10) drops unrated levels, which is
+                // every impossible one. Type19 takes the same list without that.
+                this->openSearch(GJSearchObject::create(SearchType::Type19, ids));
                 return;
             }
 
