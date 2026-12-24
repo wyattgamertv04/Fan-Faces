@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.87.0
+- Slaughterhouse 1p5 has its own face
+
+## v0.86.0
+- Slaughterhouse 1p5 uses the Slaughterhouse face
+
+## v0.85.0
+- The face list scrolls (with a scroll bar) instead of using pages
+
+## v0.84.0
+- Face for GRIEF Decorated
+
+## v0.83.0
+- Custom face for i n j u r y
+
+## v0.82.0
+- Impossible Levels List levels now show their tier faces
+- Jesus Tiers follow the whole Theoretically Possible list
+- More Evolved Angel levels linked by ID
+
 ## v0.81.0
 - Quasar Demon face for the level TON 618
 

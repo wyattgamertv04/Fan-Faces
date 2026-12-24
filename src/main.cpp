@@ -7,7 +7,10 @@
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/LevelSearchLayer.hpp>
 #include <Geode/modify/ProfilePage.hpp>
+#include <Geode/ui/ScrollLayer.hpp>
+#include <Geode/ui/Scrollbar.hpp>
 #include <algorithm>
+#include <map>
 #include <cmath>
 #include <cstdint>
 #include <iterator>
@@ -20,7 +23,7 @@ using namespace geode::prelude;
 namespace {
     constexpr int kCount = static_cast<int>(std::size(kFaces));
     constexpr int kColumns = 6;
-    constexpr int kPerPage = 24;
+    constexpr float kRowHeight = 46.f;
 
     std::string key(int levelID) { return "face-" + std::to_string(levelID); }
 
@@ -383,26 +386,37 @@ namespace {
     protected:
         int m_levelID = 0;
         bool m_unrated = false;
-        int m_page = 0;
         Function<void()> m_onChange;
         CCMenu* m_grid = nullptr;
-        CCLabelBMFont* m_pageLabel = nullptr;
+        geode::ScrollLayer* m_scroll = nullptr;
+        // Buttons that exist right now, by face index.
+        std::map<int, CCMenuItemSpriteExtra*> m_shown;
 
         bool init() {
             if (!Popup::init(400.f, 280.f)) return false;
             this->setTitle(m_levelID > 0 ? "Choose a face" : "Fan difficulties");
-            m_page = std::max(0, chosenFace(m_levelID)) / kPerPage;
+            float const width = 310.f, height = 183.f;
+            int rows = (kCount + kColumns - 1) / kColumns;
+            float full = std::max(height, rows * kRowHeight);
 
+            m_scroll = geode::ScrollLayer::create(CCSize{width, height});
+            // ScrollLayer is anchored at its centre.
+            m_scroll->setPosition({200.f, 153.f});
+            m_scroll->setStealingTouches(true);
+            m_scroll->m_contentLayer->setContentSize({width, full});
+            m_mainLayer->addChild(m_scroll);
+
+            // One menu for every button, so touch priority stays right.
             m_grid = CCMenu::create();
             m_grid->setPosition({0, 0});
-            m_mainLayer->addChild(m_grid);
-            m_pageLabel = CCLabelBMFont::create("", "goldFont.fnt");
-            m_pageLabel->setScale(0.5f);
-            m_pageLabel->setPosition({200.f, 45.f});
-            m_mainLayer->addChild(m_pageLabel);
+            m_grid->setContentSize({width, full});
+            m_scroll->m_contentLayer->addChild(m_grid);
 
-            this->addText("<", menu_selector(FacePopup::onPrevious), 130.f);
-            this->addText(">", menu_selector(FacePopup::onNext), 270.f);
+            // There are hundreds of faces, so give a bar to jump with.
+            auto bar = geode::Scrollbar::create(m_scroll);
+            bar->setPosition({366.f, 153.f});
+            m_mainLayer->addChild(bar);
+
             if (m_levelID > 0) {
                 auto reset = ButtonSprite::create("GD face");
                 reset->setScale(0.55f);
@@ -412,41 +426,54 @@ namespace {
                     button, geode::Anchor::BottomLeft, ccp(345.f, 45.f));
             }
 
-            this->fill();
+            // Open on the level's current face, or at the top.
+            int current = std::max(0, chosenFace(m_levelID));
+            m_scroll->scrollToFromTop((current / kColumns) * kRowHeight);
+            this->updateRows(0.f);
+            this->schedule(schedule_selector(FacePopup::updateRows));
             return true;
         }
 
-        void addText(char const* label, SEL_MenuHandler handler, float x) {
-            auto sprite = ButtonSprite::create(label);
-            sprite->setScale(0.55f);
-            auto button = CCMenuItemSpriteExtra::create(sprite, this, handler);
-            m_buttonMenu->addChildAtPosition(button, geode::Anchor::BottomLeft, ccp(x, 45.f));
-        }
+        // Only the rows on screen exist, to keep memory low on phones.
+        void updateRows(float) {
+            float const view = m_scroll->getContentHeight();
+            float const full = m_scroll->m_contentLayer->getContentHeight();
+            float top = std::max(0.f, m_scroll->getScrollFromTop());
+            int first = static_cast<int>(top / kRowHeight) * kColumns;
+            int last = std::min(kCount,
+                (static_cast<int>((top + view) / kRowHeight) + 1) * kColumns);
 
-        // Only the current page is loaded, to keep memory low on phones.
-        void fill() {
-            m_grid->removeAllChildren();
-            int pages = (kCount + kPerPage - 1) / kPerPage;
-            m_page = (m_page + pages) % pages;
-            for (int i = 0; i < kPerPage; ++i) {
-                int index = m_page * kPerPage + i;
-                if (index >= kCount) break;
-                auto face = faceSprite(index);
-                if (!face) continue;
-                auto own = face->getContentSize();
-                face->setScale(38.f / std::max(own.width, own.height));
-                auto button = CCMenuItemSpriteExtra::create(
-                    face, this, menu_selector(FacePopup::onPick));
-                button->setTag(index);
-                button->setPosition({
-                    75.f + 50.f * (i % kColumns), 222.f - 46.f * (i / kColumns)});
-                m_grid->addChild(button);
+            for (auto it = m_shown.begin(); it != m_shown.end();) {
+                if (it->first >= first && it->first < last) {
+                    ++it;
+                    continue;
+                }
+                it->second->removeFromParent();
+                auto name = fmt::format("{}/{}.png", Mod::get()->getID(), kFaces[it->first].file);
+                CCTextureCache::sharedTextureCache()->removeTextureForKey(name.c_str());
+                it = m_shown.erase(it);
             }
-            m_pageLabel->setString(fmt::format("{}/{}", m_page + 1, pages).c_str());
-        }
 
-        void onPrevious(CCObject*) { --m_page; this->fill(); }
-        void onNext(CCObject*) { ++m_page; this->fill(); }
+            for (int index = first; index < last; ++index) {
+                float y = full - kRowHeight * (index / kColumns + 0.5f);
+                auto found = m_shown.find(index);
+                if (found == m_shown.end()) {
+                    auto face = faceSprite(index);
+                    if (!face) continue;
+                    auto own = face->getContentSize();
+                    face->setScale(38.f / std::max(own.width, own.height));
+                    auto button = CCMenuItemSpriteExtra::create(
+                        face, this, menu_selector(FacePopup::onPick));
+                    button->setTag(index);
+                    button->setPosition({30.f + 50.f * (index % kColumns), y});
+                    m_grid->addChild(button);
+                    found = m_shown.emplace(index, button).first;
+                }
+                // A row that is mostly scrolled away cannot be tapped.
+                float onScreen = y - (full - view - top);
+                found->second->setEnabled(onScreen > 0.f && onScreen < view);
+            }
+        }
 
         void choose(std::string const& file, char const* message) {
             Mod::get()->setSavedValue<std::string>(key(m_levelID), file);
@@ -467,7 +494,12 @@ namespace {
         // From the search screen: every face leads to levels.
         void showLevels(int index) {
             std::vector<int> levels = facedLevels();
-            for (auto const& entry : kDefaultFaces) levels.push_back(entry.levelID);
+            // Only this face's own links: the full table is thousands long.
+            for (auto const& entry : kDefaultFaces) {
+                if (std::string_view(entry.file) == kFaces[index].file) {
+                    levels.push_back(entry.levelID);
+                }
+            }
 
             std::string ids;
             std::vector<int> added;
