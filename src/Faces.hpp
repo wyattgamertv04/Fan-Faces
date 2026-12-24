@@ -181,6 +181,7 @@ inline constexpr Face kFaces[] = {
     {"f_nd_35", "Overlord Demon", 10},
     {"f_deimos_doggie", "Deimos (Doggie)", 10},
     {"f_deimos_npesta", "Deimos (npesta)", 10},
+    {"f_novice", "Novice", 3.8125},
     {"f_orig_winged_angel", "Winged Angel", 4500000000},  // humanly impossible levels
     {"f_jesus_01", "Jesus Tier 1", 5000000000},
     {"f_jesus_02", "Jesus Tier 2", 6000000000},

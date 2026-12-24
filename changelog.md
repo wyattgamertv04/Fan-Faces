@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.91.0
+- Novice face (3.8125 stars), original art used with its creator's permission
+
 ## v0.90.0
 - Faces for both Deimos levels
 
