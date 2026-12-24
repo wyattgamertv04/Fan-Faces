@@ -74,10 +74,11 @@ namespace {
 
     double starsFor(int index) {
         // A plain 0 in the list means God, so Buggy Auto is handled here.
+        if (std::string_view(kFaces[index].file).substr(0, 8) == "f_hyper_") return 0;
         if (unknownStars(index)
             || std::string(kFaces[index].file) == "f_orig_buggy_auto") return 0;
         if (kFaces[index].stars != 0) return kFaces[index].stars;
-        return static_cast<double>(Mod::get()->getSettingValue<int64_t>("god-stars"));
+        return static_cast<double>(Mod::get()->getSettingValue<int64_t>("god-stars-top20"));
     }
 
     CCSprite* faceSprite(int index) {
@@ -125,6 +126,15 @@ namespace {
         std::string creator = level->m_creatorName;
         if (auto file = namedFace(name, creator)) {
             Mod::get()->setSavedValue<std::string>(key(id), file);
+        }
+        // A face linked by ID wins over a guess from the name.
+        else if (std::ranges::any_of(kDefaultFaces,
+            [id](auto const& entry) { return entry.levelID == id; })) return;
+        else if (level->m_stars.value() <= 0 && silentLevel(name)) {
+            Mod::get()->setSavedValue<std::string>(key(id), "f_orig_silent");
+        }
+        else if (auto angel = angelFace(name); angel && level->m_stars.value() <= 0) {
+            Mod::get()->setSavedValue<std::string>(key(id), angel);
         }
     }
 
@@ -260,6 +270,16 @@ namespace {
             old->removeFromParent();
             original->setOpacity(255);
         }
+        // Put back coins that an earlier call moved down.
+        std::vector<CCNode*> coins;
+        for (int i = 1; root && i <= 3; ++i) {
+            auto coin = root->getChildByIDRecursive(fmt::format("coin-icon-{}", i));
+            if (!coin || !coin->getParent() || !coin->isVisible()) continue;
+            if (auto was = typeinfo_cast<CCFloat*>(coin->getUserObject("coin-y"_spr))) {
+                coin->setPositionY(was->getValue());
+            }
+            coins.push_back(coin);
+        }
         bool picked = false;
         int index = faceFor(levelID, levelStars, tier, picked);
         if (index < 0) return;
@@ -287,35 +307,7 @@ namespace {
         original->setOpacity(0);
         original->addChild(face, 10);
 
-        // Our stars go where GD shows its own. Unrated levels have none,
-        // so theirs go just under the face.
-        float starY = y - width / 2 - 6.f;
-        if (gdStar && gdStar->getParent() && gdStar->isVisible()) {
-            float gdY = pointIn(original, gdStar).y;
-            if (gdY < y) starY = gdY;
-        }
-        // With no stars the name sits right under the face, like GD's own.
-        float bottom = levelStars > 0 ? starY - 6.f : y - width / 2 - 4.f;
-        // Unrated levels never show stars, like GD.
-        CCNode* row = levelStars > 0 ? fanStars(index) : nullptr;
-        if (row) {
-            row->setPosition({x, starY});
-            row->setID("fan-stars"_spr);
-            original->addChild(row, 11);
-            setHidden(gdStar, true);
-            setHidden(gdAmount, true);
-        }
-
-        // The name goes under the stars, and under the coins if there are any.
-        // The level page leaves room between the face and the stars, as GD does.
-        if (levelPage) bottom = y - width / 2 - 3.f;
-        for (int i = 1; !levelPage && root && i <= 3; ++i) {
-            auto coin = root->getChildByIDRecursive(fmt::format("coin-icon-{}", i));
-            if (!coin || !coin->getParent() || !coin->isVisible()) continue;
-            auto at = pointIn(original, coin);
-            if (std::abs(at.x - x) > width || at.y >= y) continue;
-            bottom = std::min(bottom, at.y - coin->getScaledContentSize().height / 2);
-        }
+        // Same order as the level page: face, name, stars, coins.
         auto text = shownName(kFaces[index].name);
         // Like GD, "Demon" goes on its own line on the level page.
         if (levelPage && text.ends_with(" Demon")) text[text.size() - 6] = '\n';
@@ -327,13 +319,50 @@ namespace {
         float scale = width * 1.26f / like->getContentSize().width;
         name->limitLabelWidth(width * 1.6f, scale, 0.1f);
         name->setAnchorPoint({0.5f, 1.f});
+        float nameTop = y - width / 2 - 1.f;
+        // The lowest point taken so far; the next thing goes under it.
+        float used = nameTop - name->getScaledContentSize().height;
         // The name belongs to the face picture, so the two cannot drift apart.
         float faceScale = face->getScale();
         auto picture = face->getContentSize();
         name->setScale(name->getScale() / faceScale);
-        name->setPosition({picture.width / 2, picture.height / 2 + (bottom - 1.f - y) / faceScale});
+        name->setPosition({picture.width / 2, picture.height / 2 + (nameTop - y) / faceScale});
         name->setID("fan-name"_spr);
         face->addChild(name, 11);
+
+        // Unrated levels never show stars, like GD.
+        CCNode* row = levelStars > 0 ? fanStars(index) : nullptr;
+        if (row) {
+            // GD's spot, or lower if the name needs the room.
+            float starY = used - 5.f;
+            if (gdStar && gdStar->getParent() && gdStar->isVisible()) {
+                starY = std::min(starY, pointIn(original, gdStar).y);
+            }
+            row->setPosition({x, starY});
+            row->setID("fan-stars"_spr);
+            original->addChild(row, 11);
+            setHidden(gdStar, true);
+            setHidden(gdAmount, true);
+            used = starY - 5.f;
+        }
+
+        // Coins move down only as far as needed to stay under all of that.
+        float drop = 0.f;
+        for (auto coin : coins) {
+            auto at = pointIn(original, coin);
+            if (std::abs(at.x - x) > width || at.y >= y) continue;
+            float top = at.y + coin->getScaledContentSize().height / 2;
+            drop = std::max(drop, top - used);
+        }
+        if (drop <= 0.f) return;
+        for (auto coin : coins) {
+            // How far "drop" is in the coin's own space.
+            auto parent = coin->getParent();
+            auto from = parent->convertToNodeSpace(original->convertToWorldSpace({0.f, 0.f}));
+            auto to = parent->convertToNodeSpace(original->convertToWorldSpace({0.f, drop}));
+            coin->setUserObject("coin-y"_spr, CCFloat::create(coin->getPositionY()));
+            coin->setPositionY(coin->getPositionY() - (to.y - from.y));
+        }
     }
 
     class FacePopup : public geode::Popup {

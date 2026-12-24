@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.78.0
+- Jesus Tier faces for the top of the Theoretically Possible Levels List
+
+## v0.77.0
+- Hyperbolic Being faces for the Physically Impossible Levels List
+
+## v0.76.0
+- Evolved Angel faces for the top 150 of the Physically Possible Levels List
+
+## v0.75.0
+- Back to the original impossible level tier faces
+
+## v0.74.0
+- New Evolved Angel art for the 17 impossible level tiers
+
+## v0.73.0
+- Levels on the Silent Levels List get the Silent face by name
+- Silent List #1 linked by level ID
+
+## v0.72.0
+- God is now the Top 20 tier, worth 3.7B stars
+
+## v0.71.0
+- 17 faces for the Impossible Levels List tiers
+
+## v0.70.0
+- Rated levels in lists show face, name, stars, then coins
+
+## v0.69.0
+- New Winged Angel face (4.5B stars) for humanly impossible levels, used with permission
+
 ## v0.68.0
 - The Grandpa Demon face is back, under its own name
 

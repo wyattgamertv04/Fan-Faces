@@ -6,7 +6,7 @@
     },
     "id": "wyattgamertv.fanfaces",
     "name": "Fan Faces",
-    "version": "v0.68.0",
+    "version": "v0.78.0",
     "developer": "WyattGamerTV",
     "description": "Fan-made difficulty faces on every online level.",
     "dependencies": {
@@ -25,13 +25,13 @@
             "description": "Give every online level a fan face. Extreme demons get extreme faces, other demons get demon faces.",
             "default": true
         },
-        "god-stars": {
+        "god-stars-top20": {
             "type": "int",
             "name": "God stars",
             "description": "Stars each God level is worth. For looks only.",
-            "default": 999000000,
+            "default": 3700000000,
             "min": 1,
-            "max": 2000000000
+            "max": 4499999999
         },
         "unrated-faces": {
             "type": "bool",

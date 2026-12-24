@@ -39,6 +39,80 @@ inline constexpr Face kFaces[] = {
     {"f_orig_artemis", "Artemis 13", 850000000},
     {"f_orig_tartarus", "Tartarus", 550000000},
     {"f_orig_nc_demon", "NC Demon", 99},
+    // Impossible Levels List tiers, easiest first. Winged Angel is above them.
+    {"f_ill_01", "Pre-History", 20000000},
+    {"f_ill_02", "Early Era", 40000000},
+    {"f_ill_03", "Difficult", 70000000},
+    {"f_ill_04", "Lower-End", 120000000},
+    {"f_ill_05", "Mid-Range", 200000000},
+    {"f_ill_06", "Legacy", 300000000},
+    {"f_ill_07", "Extended List", 450000000},
+    {"f_ill_08", "Main List", 600000000},
+    {"f_ill_09", "Human Peak", 750000000},
+    {"f_ill_10", "Future Top 1", 900000000},
+    {"f_ill_11", "Distant Top 1", 1100000000},
+    {"f_ill_12", "Edge of Possibility", 1400000000},
+    {"f_ill_13", "Human Limit", 1800000000},
+    {"f_ill_14", "Semi-Impossible", 2300000000},
+    {"f_ill_15", "Impossible", 2800000000},
+    {"f_ill_16", "Truly Impossible", 3400000000},
+    {"f_ill_17", "Top Ten", 4000000000},
+    {"f_angel_01", "Evolved Angel", 690000},
+    {"f_angel_02", "Evolved Angel", 690000},
+    {"f_angel_03", "Evolved Angel", 690000},
+    {"f_angel_04", "Evolved Angel", 690000},
+    {"f_angel_05", "Evolved Angel", 690000},
+    {"f_angel_06", "Evolved Angel", 690000},
+    {"f_angel_07", "Evolved Angel", 690000},
+    {"f_angel_08", "Evolved Angel", 690000},
+    {"f_angel_09", "Evolved Angel", 690000},
+    {"f_angel_10", "Evolved Angel", 690000},
+    {"f_angel_11", "Evolved Angel", 690000},
+    {"f_angel_12", "Evolved Angel", 690000},
+    {"f_angel_13", "Evolved Angel", 690000},
+    {"f_angel_14", "Evolved Angel", 690000},
+    {"f_angel_15", "Evolved Angel", 690000},
+    {"f_angel_16", "Evolved Angel", 690000},
+    {"f_angel_17", "Evolved Angel", 690000},
+    {"f_hyper_01", "Hyperbolic Being", 0},
+    {"f_hyper_02", "Hyperbolic Being", 0},
+    {"f_hyper_03", "Hyperbolic Being", 0},
+    {"f_hyper_04", "Hyperbolic Being", 0},
+    {"f_hyper_05", "Hyperbolic Being", 0},
+    {"f_hyper_06", "Hyperbolic Being", 0},
+    {"f_hyper_07", "Hyperbolic Being", 0},
+    {"f_hyper_08", "Hyperbolic Being", 0},
+    {"f_hyper_09", "Hyperbolic Being", 0},
+    {"f_hyper_10", "Hyperbolic Being", 0},
+    {"f_hyper_11", "Hyperbolic Being", 0},
+    {"f_hyper_12", "Hyperbolic Being", 0},
+    {"f_hyper_13", "Hyperbolic Being", 0},
+    {"f_hyper_14", "Hyperbolic Being", 0},
+    {"f_hyper_15", "Hyperbolic Being", 0},
+    {"f_hyper_16", "Hyperbolic Being", 0},
+    {"f_hyper_17", "Hyperbolic Being", 0},
+    {"f_hyper_18", "Hyperbolic Being", 0},
+    {"f_hyper_19", "Hyperbolic Being", 0},
+    {"f_hyper_20", "Hyperbolic Being", 0},
+    {"f_hyper_21", "Hyperbolic Being", 0},
+    {"f_hyper_22", "Hyperbolic Being", 0},
+    {"f_hyper_23", "Hyperbolic Being", 0},
+    {"f_hyper_24", "Hyperbolic Being", 0},
+    {"f_hyper_25", "Hyperbolic Being", 0},
+    {"f_hyper_26", "Hyperbolic Being", 0},
+    {"f_hyper_27", "Hyperbolic Being", 0},
+    {"f_hyper_28", "Hyperbolic Being", 0},
+    {"f_orig_winged_angel", "Winged Angel", 4500000000},  // humanly impossible levels
+    {"f_jesus_01", "Jesus Tier 1", 5000000000},
+    {"f_jesus_02", "Jesus Tier 2", 6000000000},
+    {"f_jesus_03", "Jesus Tier 3", 7000000000},
+    {"f_jesus_04", "Jesus Tier 4", 8000000000},
+    {"f_jesus_05", "Jesus Tier 5", 9000000000},
+    {"f_jesus_06", "Jesus Tier 6", 10000000000},
+    {"f_jesus_07", "Jesus Tier 7", 11000000000},
+    {"f_jesus_08", "Jesus Tier 8", 12000000000},
+    {"f_jesus_09", "Jesus Tier 9", 13000000000},
+    {"f_jesus_10", "Jesus Tier 10", 14000000000},
     {"f_difficulty_07_btn_001", "Grandpa Demon", 5},
     {"f_heavenly_01", "Pure Light", 1.5},
     {"f_heavenly_02", "Glimmer", 1.46},
@@ -793,6 +867,435 @@ struct DefaultFace { int levelID; char const* file; };
 inline constexpr DefaultFace kDefaultFaces[] = {
     {27690100, "f_orig_slaughterhouse"},  // Slaughterhouse by icedcave
     {4125776, "f_orig_silent"},           // Silent clubstep by TheRealSailent
+    {109110235, "f_jesus_10"}, // TPLL #1
+    {91999995, "f_jesus_10"}, // TPLL #2
+    {89933638, "f_jesus_10"}, // TPLL #3
+    {95755873, "f_jesus_10"}, // TPLL #4
+    {87455900, "f_jesus_10"}, // TPLL #5
+    {103765156, "f_jesus_09"}, // TPLL #6
+    {103640008, "f_jesus_09"}, // TPLL #7
+    {93683191, "f_jesus_09"}, // TPLL #8
+    {88735895, "f_jesus_09"}, // TPLL #9
+    {88230827, "f_jesus_09"}, // TPLL #10
+    {94039479, "f_jesus_08"}, // TPLL #11
+    {90000309, "f_jesus_08"}, // TPLL #12
+    {95971685, "f_jesus_08"}, // TPLL #13
+    {96292294, "f_jesus_07"}, // TPLL #15
+    {91249664, "f_jesus_07"}, // TPLL #16
+    {87859260, "f_jesus_07"}, // TPLL #17
+    {94516860, "f_jesus_07"}, // TPLL #18
+    {89615274, "f_jesus_07"}, // TPLL #19
+    {91000090, "f_jesus_06"}, // TPLL #21
+    {90180276, "f_jesus_06"}, // TPLL #22
+    {97191727, "f_jesus_06"}, // TPLL #23
+    {92991833, "f_jesus_05"}, // TPLL #24
+    {87609461, "f_jesus_05"}, // TPLL #25
+    {98541871, "f_jesus_05"}, // TPLL #26
+    {95175643, "f_jesus_05"}, // TPLL #27
+    {85595639, "f_jesus_05"}, // TPLL #28
+    {89056448, "f_jesus_04"}, // TPLL #29
+    {89939816, "f_jesus_04"}, // TPLL #30
+    {71951025, "f_jesus_04"}, // TPLL #31
+    {86919842, "f_jesus_04"}, // TPLL #32
+    {86832198, "f_jesus_04"}, // TPLL #33
+    {95213657, "f_jesus_03"}, // TPLL #34
+    {84781221, "f_jesus_03"}, // TPLL #35
+    {81158059, "f_jesus_03"}, // TPLL #36
+    {86592182, "f_jesus_03"}, // TPLL #37
+    {93365782, "f_jesus_02"}, // TPLL #38
+    {90082382, "f_jesus_02"}, // TPLL #39
+    {87222735, "f_jesus_02"}, // TPLL #40
+    {95389177, "f_jesus_02"}, // TPLL #41
+    {109610966, "f_jesus_02"}, // TPLL #42
+    {97099987, "f_jesus_01"}, // TPLL #43
+    {71198660, "f_jesus_01"}, // TPLL #44
+    {88685938, "f_jesus_01"}, // TPLL #45
+    {109170145, "f_hyper_28"}, // PILL #0
+    {117460059, "f_hyper_28"}, // PILL #1
+    {115015297, "f_hyper_28"}, // PILL #2
+    {114131677, "f_hyper_28"}, // PILL #3
+    {109313290, "f_hyper_28"}, // PILL #4
+    {117327737, "f_hyper_28"}, // PILL #5
+    {113802098, "f_hyper_28"}, // PILL #6
+    {105979418, "f_hyper_28"}, // PILL #7
+    {113216902, "f_hyper_28"}, // PILL #8
+    {72857905, "f_hyper_28"}, // PILL #9
+    {105979694, "f_hyper_28"}, // PILL #10
+    {105979904, "f_hyper_27"}, // PILL #11
+    {76852429, "f_hyper_27"}, // PILL #12
+    {106035926, "f_hyper_27"}, // PILL #13
+    {113216913, "f_hyper_27"}, // PILL #14
+    {114864277, "f_hyper_27"}, // PILL #15
+    {105980866, "f_hyper_27"}, // PILL #16
+    {92586133, "f_hyper_27"}, // PILL #17
+    {105981559, "f_hyper_27"}, // PILL #18
+    {112724474, "f_hyper_27"}, // PILL #19
+    {112724468, "f_hyper_27"}, // PILL #20
+    {118411199, "f_hyper_26"}, // PILL #21
+    {71736032, "f_hyper_26"}, // PILL #22
+    {79678733, "f_hyper_26"}, // PILL #23
+    {105982461, "f_hyper_26"}, // PILL #24
+    {71712801, "f_hyper_26"}, // PILL #25
+    {113086872, "f_hyper_26"}, // PILL #27
+    {90733710, "f_hyper_26"}, // PILL #28
+    {84897355, "f_hyper_26"}, // PILL #29
+    {110291730, "f_hyper_26"}, // PILL #30
+    {28110330, "f_hyper_26"}, // PILL #31
+    {26470162, "f_hyper_25"}, // PILL #32
+    {25172123, "f_hyper_25"}, // PILL #33
+    {113087685, "f_hyper_25"}, // PILL #34
+    {24364859, "f_hyper_25"}, // PILL #35
+    {21654730, "f_hyper_25"}, // PILL #36
+    {82393774, "f_hyper_25"}, // PILL #37
+    {13419751, "f_hyper_25"}, // PILL #38
+    {92686197, "f_hyper_25"}, // PILL #39
+    {95993828, "f_hyper_25"}, // PILL #40
+    {92296431, "f_hyper_25"}, // PILL #41
+    {83115392, "f_hyper_24"}, // PILL #42
+    {78881999, "f_hyper_24"}, // PILL #43
+    {111671628, "f_hyper_24"}, // PILL #44
+    {83095254, "f_hyper_24"}, // PILL #45
+    {59404996, "f_hyper_24"}, // PILL #46
+    {111671815, "f_hyper_24"}, // PILL #47
+    {91987194, "f_hyper_24"}, // PILL #48
+    {95073866, "f_hyper_24"}, // PILL #49
+    {75839011, "f_hyper_24"}, // PILL #50
+    {116393856, "f_hyper_24"}, // PILL #51
+    {109238515, "f_hyper_23"}, // PILL #52
+    {106004071, "f_hyper_23"}, // PILL #53
+    {35717743, "f_hyper_23"}, // PILL #54
+    {115476120, "f_hyper_23"}, // PILL #55
+    {106737802, "f_hyper_23"}, // PILL #56
+    {95901710, "f_hyper_23"}, // PILL #57
+    {82658727, "f_hyper_23"}, // PILL #58
+    {89992836, "f_hyper_23"}, // PILL #59
+    {111571677, "f_hyper_23"}, // PILL #60
+    {33029431, "f_hyper_23"}, // PILL #61
+    {113124103, "f_hyper_23"}, // PILL #62
+    {111019240, "f_hyper_22"}, // PILL #63
+    {112491522, "f_hyper_22"}, // PILL #64
+    {95035379, "f_hyper_22"}, // PILL #65
+    {113217681, "f_hyper_22"}, // PILL #66
+    {111980161, "f_hyper_22"}, // PILL #67
+    {117770114, "f_hyper_22"}, // PILL #68
+    {88638164, "f_hyper_22"}, // PILL #69
+    {81982570, "f_hyper_22"}, // PILL #70
+    {17247003, "f_hyper_22"}, // PILL #71
+    {83064361, "f_hyper_22"}, // PILL #72
+    {93216830, "f_hyper_21"}, // PILL #73
+    {13236287, "f_hyper_21"}, // PILL #74
+    {114113921, "f_hyper_21"}, // PILL #75
+    {83122391, "f_hyper_21"}, // PILL #76
+    {113124304, "f_hyper_21"}, // PILL #77
+    {82676749, "f_hyper_21"}, // PILL #78
+    {113594707, "f_hyper_21"}, // PILL #79
+    {112292496, "f_hyper_21"}, // PILL #80
+    {115872992, "f_hyper_21"}, // PILL #81
+    {117735554, "f_hyper_21"}, // PILL #82
+    {93174150, "f_hyper_20"}, // PILL #83
+    {117770411, "f_hyper_20"}, // PILL #84
+    {81115375, "f_hyper_20"}, // PILL #85
+    {116190545, "f_hyper_20"}, // PILL #86
+    {16385249, "f_hyper_20"}, // PILL #87
+    {72411752, "f_hyper_20"}, // PILL #88
+    {87432622, "f_hyper_20"}, // PILL #89
+    {114076505, "f_hyper_20"}, // PILL #90
+    {82417385, "f_hyper_20"}, // PILL #91
+    {13982108, "f_hyper_20"}, // PILL #92
+    {81032866, "f_hyper_20"}, // PILL #93
+    {83232887, "f_hyper_19"}, // PILL #94
+    {113751224, "f_hyper_19"}, // PILL #95
+    {77617644, "f_hyper_19"}, // PILL #96
+    {79100909, "f_hyper_19"}, // PILL #97
+    {114382404, "f_hyper_19"}, // PILL #98
+    {116159450, "f_hyper_19"}, // PILL #99
+    {105983321, "f_hyper_19"}, // PILL #100
+    {92435006, "f_hyper_19"}, // PILL #101
+    {115879384, "f_hyper_19"}, // PILL #102
+    {114382486, "f_hyper_19"}, // PILL #103
+    {93987349, "f_hyper_18"}, // PILL #104
+    {82697010, "f_hyper_18"}, // PILL #105
+    {111671954, "f_hyper_18"}, // PILL #106
+    {115883966, "f_hyper_18"}, // PILL #107
+    {110626590, "f_hyper_18"}, // PILL #108
+    {82617471, "f_hyper_18"}, // PILL #110
+    {89042163, "f_hyper_18"}, // PILL #111
+    {111571654, "f_hyper_18"}, // PILL #112
+    {90368597, "f_hyper_18"}, // PILL #113
+    {115471873, "f_hyper_17"}, // PILL #114
+    {17217404, "f_hyper_17"}, // PILL #115
+    {98160918, "f_hyper_17"}, // PILL #116
+    {88549128, "f_hyper_17"}, // PILL #117
+    {113423619, "f_hyper_17"}, // PILL #118
+    {82359755, "f_hyper_17"}, // PILL #119
+    {111571655, "f_hyper_17"}, // PILL #120
+    {115711094, "f_hyper_17"}, // PILL #121
+    {83719155, "f_hyper_17"}, // PILL #122
+    {93529734, "f_hyper_17"}, // PILL #123
+    {36002368, "f_hyper_17"}, // PILL #124
+    {17217360, "f_hyper_16"}, // PILL #125
+    {17127458, "f_hyper_16"}, // PILL #126
+    {25342942, "f_hyper_16"}, // PILL #127
+    {114383073, "f_hyper_16"}, // PILL #128
+    {110633278, "f_hyper_16"}, // PILL #129
+    {114383161, "f_hyper_16"}, // PILL #130
+    {110985332, "f_hyper_16"}, // PILL #131
+    {88766977, "f_hyper_16"}, // PILL #132
+    {83667551, "f_hyper_16"}, // PILL #133
+    {114383196, "f_hyper_16"}, // PILL #134
+    {81363568, "f_hyper_15"}, // PILL #135
+    {75910362, "f_hyper_15"}, // PILL #136
+    {80614860, "f_hyper_15"}, // PILL #137
+    {21341147, "f_hyper_15"}, // PILL #138
+    {20171899, "f_hyper_15"}, // PILL #139
+    {62632719, "f_hyper_15"}, // PILL #140
+    {72433761, "f_hyper_15"}, // PILL #141
+    {104546051, "f_hyper_15"}, // PILL #142
+    {111767848, "f_hyper_15"}, // PILL #143
+    {43790518, "f_hyper_15"}, // PILL #144
+    {96571309, "f_hyper_14"}, // PILL #145
+    {961623, "f_hyper_14"}, // PILL #146
+    {21797278, "f_hyper_14"}, // PILL #147
+    {14514286, "f_hyper_14"}, // PILL #148
+    {60827844, "f_hyper_14"}, // PILL #149
+    {115305873, "f_hyper_14"}, // PILL #150
+    {82688479, "f_hyper_14"}, // PILL #151
+    {115955132, "f_hyper_14"}, // PILL #152
+    {118411173, "f_hyper_14"}, // PILL #153
+    {81614906, "f_hyper_14"}, // PILL #154
+    {111713919, "f_hyper_14"}, // PILL #155
+    {81899988, "f_hyper_13"}, // PILL #156
+    {13857972, "f_hyper_13"}, // PILL #157
+    {26181336, "f_hyper_13"}, // PILL #158
+    {111714299, "f_hyper_13"}, // PILL #159
+    {19167559, "f_hyper_13"}, // PILL #160
+    {15846790, "f_hyper_13"}, // PILL #161
+    {111048031, "f_hyper_13"}, // PILL #162
+    {105999306, "f_hyper_13"}, // PILL #163
+    {111717722, "f_hyper_13"}, // PILL #164
+    {92107083, "f_hyper_13"}, // PILL #165
+    {20737424, "f_hyper_12"}, // PILL #166
+    {77206590, "f_hyper_12"}, // PILL #167
+    {115438797, "f_hyper_12"}, // PILL #168
+    {25260604, "f_hyper_12"}, // PILL #169
+    {79529043, "f_hyper_12"}, // PILL #170
+    {14981921, "f_hyper_12"}, // PILL #171
+    {93211046, "f_hyper_12"}, // PILL #172
+    {15238512, "f_hyper_12"}, // PILL #173
+    {106007325, "f_hyper_12"}, // PILL #174
+    {92257384, "f_hyper_12"}, // PILL #175
+    {18654943, "f_hyper_12"}, // PILL #176
+    {79670072, "f_hyper_11"}, // PILL #177
+    {109776797, "f_hyper_11"}, // PILL #178
+    {112537973, "f_hyper_11"}, // PILL #179
+    {17125797, "f_hyper_11"}, // PILL #180
+    {110973439, "f_hyper_11"}, // PILL #181
+    {110701283, "f_hyper_11"}, // PILL #182
+    {106009362, "f_hyper_11"}, // PILL #183
+    {78562685, "f_hyper_11"}, // PILL #184
+    {112290586, "f_hyper_11"}, // PILL #185
+    {115469727, "f_hyper_11"}, // PILL #186
+    {19580024, "f_hyper_10"}, // PILL #187
+    {108133830, "f_hyper_10"}, // PILL #188
+    {117260129, "f_hyper_10"}, // PILL #189
+    {79529060, "f_hyper_10"}, // PILL #190
+    {106007229, "f_hyper_10"}, // PILL #191
+    {74059425, "f_hyper_10"}, // PILL #192
+    {112290998, "f_hyper_10"}, // PILL #193
+    {79960033, "f_hyper_10"}, // PILL #194
+    {20650202, "f_hyper_10"}, // PILL #195
+    {58718372, "f_hyper_10"}, // PILL #196
+    {77586125, "f_hyper_09"}, // PILL #197
+    {104031142, "f_hyper_09"}, // PILL #198
+    {21848068, "f_hyper_09"}, // PILL #199
+    {77186776, "f_hyper_09"}, // PILL #200
+    {26495348, "f_hyper_09"}, // PILL #201
+    {115396401, "f_hyper_09"}, // PILL #202
+    {114820564, "f_hyper_09"}, // PILL #203
+    {113406507, "f_hyper_09"}, // PILL #204
+    {102382337, "f_hyper_09"}, // PILL #205
+    {1706979, "f_hyper_09"}, // PILL #206
+    {91800042, "f_hyper_09"}, // PILL #207
+    {34110055, "f_hyper_08"}, // PILL #208
+    {110633250, "f_hyper_08"}, // PILL #209
+    {42133785, "f_hyper_08"}, // PILL #210
+    {106038069, "f_hyper_08"}, // PILL #211
+    {106038489, "f_hyper_08"}, // PILL #212
+    {110370552, "f_hyper_08"}, // PILL #213
+    {88549130, "f_hyper_08"}, // PILL #214
+    {77528311, "f_hyper_08"}, // PILL #215
+    {13703668, "f_hyper_08"}, // PILL #216
+    {13255949, "f_hyper_08"}, // PILL #217
+    {36771072, "f_hyper_07"}, // PILL #218
+    {116484366, "f_hyper_07"}, // PILL #219
+    {12558710, "f_hyper_07"}, // PILL #220
+    {80139017, "f_hyper_07"}, // PILL #221
+    {97379715, "f_hyper_07"}, // PILL #222
+    {94972979, "f_hyper_07"}, // PILL #223
+    {19890875, "f_hyper_07"}, // PILL #224
+    {106039033, "f_hyper_07"}, // PILL #225
+    {95651003, "f_hyper_07"}, // PILL #226
+    {64073718, "f_hyper_07"}, // PILL #227
+    {81609259, "f_hyper_06"}, // PILL #228
+    {27222367, "f_hyper_06"}, // PILL #229
+    {114800217, "f_hyper_06"}, // PILL #230
+    {84432199, "f_hyper_06"}, // PILL #231
+    {45624956, "f_hyper_06"}, // PILL #232
+    {38853427, "f_hyper_06"}, // PILL #233
+    {90240934, "f_hyper_06"}, // PILL #235
+    {70412630, "f_hyper_06"}, // PILL #236
+    {111268428, "f_hyper_06"}, // PILL #237
+    {24959974, "f_hyper_06"}, // PILL #238
+    {22010639, "f_hyper_05"}, // PILL #239
+    {16169965, "f_hyper_05"}, // PILL #240
+    {24336683, "f_hyper_05"}, // PILL #241
+    {113670219, "f_hyper_05"}, // PILL #242
+    {1923146, "f_hyper_05"}, // PILL #243
+    {116168615, "f_hyper_05"}, // PILL #244
+    {15132362, "f_hyper_05"}, // PILL #245
+    {1357911, "f_hyper_05"}, // PILL #246
+    {117700000, "f_hyper_05"}, // PILL #247
+    {2302701, "f_hyper_05"}, // PILL #248
+    {102147337, "f_hyper_04"}, // PILL #249
+    {101835779, "f_hyper_04"}, // PILL #250
+    {95295627, "f_hyper_04"}, // PILL #251
+    {79249382, "f_hyper_04"}, // PILL #252
+    {22330500, "f_hyper_04"}, // PILL #253
+    {70193616, "f_hyper_04"}, // PILL #254
+    {13706352, "f_hyper_04"}, // PILL #255
+    {71301826, "f_hyper_04"}, // PILL #256
+    {82628751, "f_hyper_04"}, // PILL #257
+    {92265533, "f_hyper_04"}, // PILL #258
+    {113929071, "f_hyper_03"}, // PILL #259
+    {81570436, "f_hyper_03"}, // PILL #260
+    {24322018, "f_hyper_03"}, // PILL #261
+    {26071923, "f_hyper_03"}, // PILL #262
+    {14619143, "f_hyper_03"}, // PILL #263
+    {115304692, "f_hyper_03"}, // PILL #264
+    {73449666, "f_hyper_03"}, // PILL #265
+    {110174208, "f_hyper_03"}, // PILL #266
+    {97159017, "f_hyper_03"}, // PILL #267
+    {1377879, "f_hyper_03"}, // PILL #268
+    {87483, "f_hyper_03"}, // PILL #269
+    {106039567, "f_hyper_02"}, // PILL #270
+    {96819090, "f_hyper_02"}, // PILL #271
+    {186486, "f_hyper_02"}, // PILL #272
+    {239837, "f_hyper_02"}, // PILL #273
+    {331248, "f_hyper_02"}, // PILL #274
+    {457412, "f_hyper_02"}, // PILL #275
+    {667023, "f_hyper_02"}, // PILL #276
+    {757603, "f_hyper_02"}, // PILL #277
+    {907171, "f_hyper_02"}, // PILL #278
+    {1467591, "f_hyper_02"}, // PILL #279
+    {1640904, "f_hyper_01"}, // PILL #280
+    {1900618, "f_hyper_01"}, // PILL #281
+    {117076145, "f_hyper_01"}, // PILL #282
+    {429097, "f_hyper_01"}, // PILL #283
+    {2665205, "f_hyper_01"}, // PILL #284
+    {10014190, "f_hyper_01"}, // PILL #285
+    {117471024, "f_hyper_01"}, // PILL #286
+    {116876377, "f_hyper_01"}, // PILL #287
+    {80068433, "f_hyper_01"}, // PILL #288
+    {107454991, "f_hyper_01"}, // PILL #289
+    {149721448, "f_angel_17"}, // Fluorine Acid, PPLL #1
+    {128326369, "f_angel_17"}, // Glistening, PPLL #3
+    {122948254, "f_angel_17"}, // ZiRNiTra, PPLL #4
+    {139405319, "f_angel_17"}, // Eternal Peter, PPLL #5
+    {95662246, "f_angel_17"}, // I miss HLL, PPLL #6
+    {128284223, "f_angel_17"}, // Alone, PPLL #8
+    {139109784, "f_angel_17"}, // Moved, PPLL #9
+    {115341790, "f_angel_16"}, // Snowstorm, PPLL #10
+    {134870284, "f_angel_16"}, // Goodbye forever, PPLL #12
+    {129141051, "f_angel_16"}, // Chaosbringer, PPLL #13
+    {151722134, "f_angel_16"}, // empty girl, PPLL #14
+    {150015404, "f_angel_16"}, // Scourging Purgatory, PPLL #16
+    {153488785, "f_angel_16"}, // Almost Eternal, PPLL #17
+    {150899335, "f_angel_15"}, // SineDeath, PPLL #20
+    {154114653, "f_angel_15"}, // Deserted World, PPLL #21
+    {150267900, "f_angel_15"}, // Hate ME, PPLL #24
+    {115539251, "f_angel_15"}, // Covid, PPLL #25
+    {151252950, "f_angel_15"}, // Red Haze, PPLL #26
+    {153237596, "f_angel_14"}, // No End in Sight, PPLL #29
+    {135533090, "f_angel_14"}, // Sector 0, PPLL #32
+    {150667099, "f_angel_14"}, // Papoi, PPLL #33
+    {128117188, "f_angel_14"}, // The Maze, PPLL #34
+    {100682485, "f_angel_14"}, // Nessus is dead, PPLL #35
+    {153343761, "f_angel_13"}, // ANGST, PPLL #38
+    {146431010, "f_angel_13"}, // tap water challenge, PPLL #39
+    {140411046, "f_angel_13"}, // Prismatic Matrix, PPLL #41
+    {153024209, "f_angel_13"}, // death, PPLL #42
+    {149707969, "f_angel_13"}, // Beanie, PPLL #43
+    {122852346, "f_angel_13"}, // Ovari, PPLL #44
+    {152529147, "f_angel_13"}, // wind down, PPLL #45
+    {152804940, "f_angel_12"}, // Aquatic Dream, PPLL #46
+    {139855518, "f_angel_12"}, // land ramsure, PPLL #47
+    {153016910, "f_angel_12"}, // Cascade, PPLL #48
+    {135762994, "f_angel_12"}, // STTLFS is Homeless, PPLL #53
+    {146898503, "f_angel_11"}, // layerrr, PPLL #56
+    {139338392, "f_angel_11"}, // Setence Squack, PPLL #58
+    {145995206, "f_angel_11"}, // Your Cosmic, PPLL #59
+    {129022275, "f_angel_11"}, // Veil of Malice, PPLL #60
+    {127621975, "f_angel_11"}, // Eternal Ordinal, PPLL #61
+    {153702399, "f_angel_10"}, // everything, PPLL #63
+    {153660910, "f_angel_10"}, // anything, PPLL #64
+    {76497771, "f_angel_10"}, // Nessus, PPLL #65
+    {153563377, "f_angel_10"}, // Zugzwang Circles, PPLL #66
+    {135637933, "f_angel_10"}, // Last Out, PPLL #67
+    {149084895, "f_angel_10"}, // IDK, PPLL #68
+    {149710452, "f_angel_10"}, // idk what to name, PPLL #69
+    {125511619, "f_angel_10"}, // Eternal Silence, PPLL #70
+    {133760336, "f_angel_10"}, // Blood of Despair, PPLL #71
+    {147677519, "f_angel_09"}, // rainbow ahh level, PPLL #75
+    {152293561, "f_angel_09"}, // Shatty Forever, PPLL #78
+    {153544499, "f_angel_09"}, // Winding, PPLL #79
+    {149768841, "f_angel_08"}, // FLUOROANTIMONIC ACID, PPLL #81
+    {154206827, "f_angel_08"}, // Happy, PPLL #82
+    {124152162, "f_angel_08"}, // Chromatic Genesis, PPLL #83
+    {151569678, "f_angel_08"}, // Gold, PPLL #84
+    {123622104, "f_angel_08"}, // Bloody Cave, PPLL #86
+    {128043432, "f_angel_08"}, // Zeutraxx neva clear, PPLL #88
+    {107495945, "f_angel_07"}, // Limit of Toggle, PPLL #92
+    {114943805, "f_angel_07"}, // 3shX694202763, PPLL #93
+    {144166101, "f_angel_07"}, // Adjacent, PPLL #94
+    {147765160, "f_angel_07"}, // BaconPickupStackers, PPLL #95
+    {149574823, "f_angel_07"}, // Cant Let Go Copyabl, PPLL #98
+    {124201107, "f_angel_06"}, // Minus Evasion, PPLL #99
+    {149964672, "f_angel_06"}, // GRIM, PPLL #101
+    {147686822, "f_angel_06"}, // astral public execution, PPLL #102
+    {142840388, "f_angel_06"}, // Name, PPLL #103
+    {150965816, "f_angel_06"}, // nessus copyable 2, PPLL #106
+    {141486461, "f_angel_05"}, // Erika Z, PPLL #107
+    {123342398, "f_angel_05"}, // Quantum BonkSpiral, PPLL #109
+    {135406319, "f_angel_05"}, // poopyspam13, PPLL #111
+    {152720708, "f_angel_05"}, // Unknown End, PPLL #113
+    {121024348, "f_angel_04"}, // john Never Clear, PPLL #116
+    {126753583, "f_angel_04"}, // PATH TO END, PPLL #118
+    {131491478, "f_angel_04"}, // Time Chamber, PPLL #119
+    {152896695, "f_angel_04"}, // Fields of Asphodel, PPLL #120
+    {114124284, "f_angel_04"}, // The Piss, PPLL #122
+    {131893824, "f_angel_03"}, // Nessus but uwu ig idk, PPLL #125
+    {148847605, "f_angel_03"}, // back on crack, PPLL #126
+    {131058993, "f_angel_03"}, // Eternal Depression, PPLL #127
+    {121004394, "f_angel_03"}, // Eternal Abyss, PPLL #128
+    {149075184, "f_angel_03"}, // scl ahh level, PPLL #130
+    {119887875, "f_angel_03"}, // synthetic, PPLL #131
+    {150512012, "f_angel_03"}, // Cadence of Memory, PPLL #132
+    {135614808, "f_angel_03"}, // LGBTQPPLL, PPLL #133
+    {127948822, "f_angel_02"}, // Exile, PPLL #134
+    {135350201, "f_angel_02"}, // Goonessus, PPLL #135
+    {148631905, "f_angel_02"}, // ReTrAy Easy 5, PPLL #136
+    {133602769, "f_angel_02"}, // SUPER PRO DEMON LEVE, PPLL #137
+    {145964104, "f_angel_02"}, // A very long level, PPLL #138
+    {131126054, "f_angel_02"}, // Vanilla, PPLL #139
+    {145735931, "f_angel_02"}, // UHHHHHHH, PPLL #140
+    {115259478, "f_angel_02"}, // AAAAAAAAAAAAAAAAAAAA, PPLL #141
+    {150520056, "f_angel_02"}, // Xscapes, PPLL #142
+    {150578613, "f_angel_01"}, // iPhone 6s Plus, PPLL #143
+    {138186600, "f_angel_01"}, // When You Find Me, PPLL #144
+    {151957875, "f_angel_01"}, // ppll nevar add, PPLL #146
+    {154203859, "f_angel_01"}, // Cool Glow Level, PPLL #147
+    {148429841, "f_angel_01"}, // Number 87 maybe, PPLL #149
+    {151553378, "f_orig_silent"}, // ANTINEUTRINO WITCHCRAFT, Silent List #1
     {149992717, "f_orig_grief"},          // GRIEF by icedcave
     {148598469, "f_orig_artemis"},        // Artemis 13 by mvngo
     {59075347, "f_orig_tartarus"},        // Tartarus, Dolphy's upload
@@ -943,6 +1446,158 @@ inline constexpr NamedFace kNamedFaces[] = {
     {"terminal rampancy", "xyriak", "f_orig_terminal_rampancy"},
     {"absolute end", "maxdash", "f_orig_absolute_end"},
 };
+
+// Levels on the Silent Levels List (impossiblelevels.com/silent, December 2026),
+// matched by name on unrated levels. Names that many levels share are left out.
+inline constexpr std::string_view kSilentLevels[] = {
+    "haze traveler",
+    "luua tron",
+    "15cps question mark",
+    "sempiternus",
+    "soulgrief",
+    "thunderbeam craze",
+    "smiley 792",
+    "boeing 757",
+    "new nuclear cat",
+    "midnight rest",
+    "ufofu",
+    "dark never clear",
+    "reconnection day",
+    "heat death",
+    "baba wip",
+    "the end of the line",
+    "life goes on",
+    "metathesis",
+    "schafs",
+    "back on broken",
+    "akrylic",
+    "halfcourt dimon",
+    "ah yes the funny",
+    "ytrakuss",
+    "schafs xii",
+    "satans circles redux",
+    "2022 toyota prius",
+    "imsomadgraaaaaaaaaa",
+    "infinitilfinity",
+    "btsk legend",
+    "venom legend",
+    "minus world",
+    "nta easy clicks",
+    "kiamat",
+    "deadly silent club",
+    "satanic palm mutes",
+    "vein lunar",
+    "the twilight zone",
+    "come to mehrio park",
+    "ebola casual",
+    "nivel de silencio",
+    "as world caves in",
+    "kingdom of miracalis",
+    "wholesomeschafs",
+    "herpes casual",
+    "wholesomemetathesis",
+    "zobros worst fear",
+    "rampant circles",
+    "overquinice",
+    "pplllife no timer",
+    "luua tron so easy",
+    "the ascended",
+    "open window",
+    "six paths of pain",
+    "necrotic majesty",
+    "cortex break",
+    "ironclub",
+    "true schafs",
+    "dark sheep",
+    "oxygen shotgun",
+    "carmine bullet",
+    "super birthday level",
+    "tax evasion",
+    "tojikomerareta",
+    "cyclolcyc",
+    "the descended",
+    "formosa",
+    "domba",
+    "red blade",
+    "the last hour",
+    "lunar empress",
+    "shin onara",
+    "zirnitra s",
+    "wistfully",
+    "supreme machine",
+    "death dimension ii",
+    "homege",
+    "schafs ii",
+    "katatartarus",
+    "minusdynamix",
+    "fear factory",
+};
+
+inline bool silentLevel(std::string name) {
+    for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    for (auto entry : kSilentLevels) {
+        if (name == entry) return true;
+    }
+    return false;
+}
+
+// Physically Possible Levels List entries with no level ID, matched by name on unrated levels.
+struct AngelName { std::string_view name; char const* file; };
+inline constexpr AngelName kAngelNames[] = {
+    {"yog sothoth", "f_angel_17"},
+    {"slow coming", "f_angel_17"},
+    {"bate papo", "f_angel_16"},
+    {"voidbound", "f_angel_16"},
+    {"backstage view", "f_angel_16"},
+    {"lunar level", "f_angel_15"},
+    {"pppyscho circles", "f_angel_15"},
+    {"final frank", "f_angel_15"},
+    {"naravykia", "f_angel_15"},
+    {"ppllcircs", "f_angel_14"},
+    {"eternal storm", "f_angel_14"},
+    {"it goes nowhere", "f_angel_14"},
+    {"endless void", "f_angel_14"},
+    {"unavoidable", "f_angel_13"},
+    {"ex3d", "f_angel_13"},
+    {"pplllover", "f_angel_12"},
+    {"pale blue sky", "f_angel_12"},
+    {"spamtrip", "f_angel_12"},
+    {"closed horizon", "f_angel_12"},
+    {"solar death", "f_angel_11"},
+    {"cerulean dream", "f_angel_11"},
+    {"pplllife", "f_angel_11"},
+    {"eternal amethyst", "f_angel_11"},
+    {"idk but uwu ig idk", "f_angel_09"},
+    {"last fantasy", "f_angel_09"},
+    {"meow mrrp", "f_angel_09"},
+    {"absolute hell", "f_angel_09"},
+    {"nilopolis", "f_angel_09"},
+    {"chromatic pulse", "f_angel_09"},
+    {"gttarof", "f_angel_08"},
+    {"accept your fate", "f_angel_08"},
+    {"roxiiiiii hill", "f_angel_08"},
+    {"helios", "f_angel_07"},
+    {"green level v1", "f_angel_07"},
+    {"ballistic dynamics", "f_angel_06"},
+    {"nessus buys weed 4k", "f_angel_06"},
+    {"gd incremental", "f_angel_05"},
+    {"aquatic", "f_angel_05"},
+    {"your heart", "f_angel_05"},
+    {"thanapassage", "f_angel_05"},
+    {"ppll thanks level", "f_angel_04"},
+    {"i hate nessus", "f_angel_04"},
+    {"fly away from earth", "f_angel_03"},
+    {"old days are gone", "f_angel_01"},
+    {"uroboros", "f_angel_01"},
+};
+
+inline char const* angelFace(std::string name) {
+    for (auto& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    for (auto const& entry : kAngelNames) {
+        if (name == entry.name) return entry.file;
+    }
+    return nullptr;
+}
 
 inline char const* namedFace(std::string name, std::string creator) {
     for (auto* text : {&name, &creator}) {
