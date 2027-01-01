@@ -182,6 +182,147 @@ inline constexpr Face kFaces[] = {
     {"f_deimos_doggie", "Deimos (Doggie)", 10},
     {"f_deimos_npesta", "Deimos (npesta)", 10},
     {"f_novice", "Novice", 3.8125},
+    {"f_xd_01", "BOOBAWAMBA", 10},
+    {"f_xd_02", "Every End", 10},
+    {"f_xd_03", "Anathema", 10},
+    {"f_xd_04", "Spectre", 10},
+    {"f_xd_05", "Tunnel of Despair", 10},
+    {"f_xd_06", "Subterminal Point", 10},
+    {"f_xd_07", "Menace", 10},
+    {"f_xd_08", "The Lightning Rod", 10},
+    {"f_xd_09", "poocubed", 10},
+    {"f_xd_10", "KOSETSU", 10},
+    {"f_xd_11", "Saul Goodman", 10},
+    {"f_xd_12", "Eyes in the Water", 10},
+    {"f_xd_13", "MINUSdry", 10},
+    {"f_xd_14", "Belladonna", 10},
+    {"f_xd_15", "The Hallucination", 10},
+    {"f_xd_16", "COMBUSTION", 10},
+    {"f_xd_17", "Edge of Destiny", 10},
+    {"f_xd_18", "Mayhem", 10},
+    {"f_xd_19", "walter white", 10},
+    {"f_xd_20", "Deadlier Clubstep", 10},
+    {"f_xd_21", "PSYCHOPATH", 10},
+    {"f_xd_22", "The Yangire", 10},
+    {"f_xd_23", "SARYYX NEVER CLEAR", 10},
+    {"f_xd_24", "Apocalyptic Trilogy", 10},
+    {"f_xd_25", "ORDINARY", 10},
+    {"f_xd_26", "The Plunge", 10},
+    {"f_xd_27", "Midnight", 10},
+    {"f_xd_28", "Sinister Silence", 10},
+    {"f_xd_29", "Damascus", 10},
+    {"f_xd_30", "Waterfall", 10},
+    {"f_xd_31", "Coalescence", 10},
+    {"f_xd_32", "BPATA MPAKA", 10},
+    {"f_xd_33", "Climax", 10},
+    {"f_xd_34", "UNKNOWN", 10},
+    {"f_xd_35", "Cimmerian Shade", 10},
+    {"f_xd_36", "Viprin UFO", 10},
+    {"f_xd_37", "Verdant Landscape", 10},
+    {"f_xd_38", "ATOMIC CANNON Mk III", 10},
+    {"f_xd_39", "Delta", 10},
+    {"f_xd_40", "Checked Steam", 10},
+    {"f_xd_41", "Aerial Gleam", 10},
+    {"f_xd_42", "Destruction 19", 10},
+    {"f_xd_43", "The Paroxysm of Rage", 10},
+    {"f_xd_44", "Judgement Knights", 10},
+    {"f_xd_45", "Axinie", 10},
+    {"f_xd_46", "NEUTRA", 10},
+    {"f_xd_47", "Guideless Goobering", 10},
+    {"f_xd_48", "DISSONANCE", 10},
+    {"f_xd_49", "Scream Machine", 10},
+    {"f_xd_50", "Lithium", 10},
+    {"f_xd_51", "Widestep", 10},
+    {"f_xd_52", "Crackhead Circles", 10},
+    {"f_xd_53", "Ascent", 10},
+    {"f_xd_54", "Frost Spirit", 10},
+    {"f_xd_55", "Dry Out Copyable 2", 10},
+    {"f_xd_56", "Cold Sweat", 10},
+    {"f_xd_57", "qoUEO", 10},
+    {"f_xd_58", "Starlit Stroll", 10},
+    {"f_xd_59", "ConClusion", 10},
+    {"f_xd_60", "ta1LSD0ll", 10},
+    {"f_xd_61", "Sky Shredder", 10},
+    {"f_xd_62", "Calculator Core", 10},
+    {"f_xd_63", "Trotil", 10},
+    {"f_xd_64", "shimmer", 10},
+    {"f_xd_65", "DIRECTIONS", 10},
+    {"f_xd_66", "Cognition", 10},
+    {"f_xd_67", "ATOMIC CANNON Mk II", 10},
+    {"f_xd_68", "Cosmic Cyclone", 10},
+    {"f_xd_69", "SARY NEVER CLEAR", 10},
+    {"f_xd_70", "Rigel", 10},
+    {"f_xd_71", "Akashic Records", 10},
+    {"f_xd_72", "RUST", 10},
+    {"f_xd_73", "CORRODERE", 10},
+    {"f_xd_74", "Cobwebs", 10},
+    {"f_xd_75", "Gloxinia", 10},
+    {"f_xd_76", "Neon Skyline", 10},
+    {"f_xd_77", "Launchpad Labyrinth", 10},
+    {"f_xd_78", "Amalgam", 10},
+    {"f_xd_79", "Indivine", 10},
+    {"f_xd_80", "RUTHLESS", 10},
+    {"f_xd_81", "Omega Interface", 10},
+    {"f_xd_82", "Ykds1479ymdppr", 10},
+    {"f_xd_83", "Axiom Asterism", 10},
+    {"f_xd_84", "SAND SAILOR", 10},
+    {"f_xd_85", "The Art of the Blade", 10},
+    {"f_xd_86", "FARBIDI THEORY", 10},
+    {"f_xd_87", "Descent Into Exile", 10},
+    {"f_xd_88", "Deep Bass", 10},
+    {"f_xd_89", "The Rupture", 10},
+    {"f_xd_90", "Scrubbabingo force", 10},
+    {"f_od_01", "Hellforge Demon", 10},
+    {"f_od_02", "Nightfang Demon", 10},
+    {"f_od_03", "Hailfang Demon", 10},
+    {"f_od_04", "Toxin Lurker Demon", 10},
+    {"f_od_05", "Sunspot Demon", 10},
+    {"f_od_06", "Abyss Demon", 10},
+    {"f_od_07", "Overclock Demon", 10},
+    {"f_od_08", "Bloodmoon Demon", 10},
+    {"f_od_09", "Thunderlord Demon", 10},
+    {"f_od_10", "Onyx Fang Demon", 10},
+    {"f_od_11", "Seraph Demon", 10},
+    {"f_od_12", "Riptide Demon", 10},
+    {"f_od_13", "Thornbloom Demon", 10},
+    {"f_od_14", "Phantom Veil Demon", 10},
+    {"f_od_15", "Iron Despot Demon", 10},
+    {"f_od_16", "Bitcrush Demon", 10},
+    {"f_od_17", "Cinderhorn Demon", 10},
+    {"f_od_18", "Starcore Demon", 10},
+    {"f_od_19", "Miasma Demon", 10},
+    {"f_od_20", "Magnet Demon", 10},
+    {"f_od_21", "Cryovolt Demon", 10},
+    {"f_od_22", "Sinister Jester", 10},
+    {"f_od_23", "Ember Widow", 10},
+    {"f_od_24", "Colossus Demon", 10},
+    {"f_od_25", "Aurora Demon", 10},
+    {"f_od_26", "Razorwind Demon", 10},
+    {"f_od_27", "Pyrite Demon", 10},
+    {"f_od_28", "Hollow King", 10},
+    {"f_od_29", "Meltdown Demon", 10},
+    {"f_od_30", "Eclipse Demon", 10},
+    {"f_od_31", "Reefclaw Demon", 10},
+    {"f_od_32", "Ironclad Demon", 10},
+    {"f_od_33", "Shriekwave Demon", 10},
+    {"f_od_34", "Sandstorm Demon", 10},
+    {"f_od_35", "Spectrum Shard Demon", 10},
+    {"f_od_36", "Hexfire Demon", 10},
+    {"f_od_37", "Gravemind Demon", 10},
+    {"f_od_38", "Skyrender Demon", 10},
+    {"f_od_39", "Quake Demon", 10},
+    {"f_od_40", "Voidking Demon", 10},
+    {"f_merciful", "Merciful", 1.0875},
+    {"f_freebie", "Freebie", 1.09},
+    {"f_carefree", "Carefree", 1.0925},
+    {"f_genius", "Genius", 1.1375},
+    {"f_entertaining", "Entertaining", 1.225},
+    {"f_standard", "Standard", 3.0625},
+    {"f_regular", "Regular", 3.125},
+    {"f_typical", "Typical", 3.1875},
+    {"f_medium", "Medium", 3.25},
+    {"f_average", "Average", 3.3125},
+    {"f_lousy", "Lousy", 7.25},
     {"f_orig_winged_angel", "Winged Angel", 4500000000},  // humanly impossible levels
     {"f_jesus_01", "Jesus Tier 1", 5000000000},
     {"f_jesus_02", "Jesus Tier 2", 6000000000},
@@ -352,7 +493,7 @@ inline constexpr Face kFaces[] = {
     {"f_orig_lullaby", "Lullaby", 2.01},
     {"f_orig_propeller", "Propeller", 2.12},
     {"f_orig_balloon", "Balloon", 2.22},
-    {"f_orig_carefree", "Carefree", 2.32},
+    {"f_orig_carefree", "Happy-Go-Lucky", 2.32},
     {"f_orig_beanie", "Beanie", 2.42},
     {"f_orig_sticker", "Sticker", 2.52},
     {"f_orig_hexagon", "Hexagon", 2.62},
@@ -608,125 +749,125 @@ inline constexpr Face kFaces[] = {
     {"f_orig_phoenix", "Phoenix", 3000000},
     {"f_orig_eclipse", "Eclipse", 75000000},
     {"f_orig_cosmos", "Cosmos Eye", 750000000},
-    {"f_10_1_ridiculous", "10.1 Ridiculous", 10.1},
-    {"f_10_2_frightening", "10.2 Frightening", 10.2},
-    {"f_10_3_ballistic", "10.3 Ballistic", 10.3},
-    {"f_10_4_atrocious", "10.4 Atrocious", 10.4},
-    {"f_10_5_tremendous", "10.5 Tremendous", 10.5},
-    {"f_10_6_preposterous", "10.6 Preposterous", 10.6},
-    {"f_10_7_absurd", "10.7 Absurd", 10.7},
-    {"f_10_8_ludicrous", "10.8 Ludicrous", 10.8},
-    {"f_10_9_enraging", "10.9 Enraging", 10.9},
-    {"f_10_craziest", "10 Craziest", 10},
-    {"f_11_1_breaker", "11.1 Breaker", 11.1},
-    {"f_11_2_petrifying", "11.2 Petrifying", 11.2},
-    {"f_11_3_horrifying", "11.3 Horrifying", 11.3},
-    {"f_11_4_terrifying", "11.4 Terrifying", 11.4},
-    {"f_11_5_acrimonious", "11.5 Acrimonious", 11.5},
-    {"f_11_6_agressive", "11.6 Agressive", 11.6},
-    {"f_11_7_chaotic", "11.7 Chaotic", 11.7},
-    {"f_11_8_statiate", "11.8 Statiate", 11.8},
-    {"f_11_9_ferocious", "11.9 Ferocious", 11.9},
-    {"f_11_misanthrope", "11 Misanthrope", 11},
-    {"f_12_1_bonkers", "12.1 Bonkers", 12.1},
-    {"f_12_2_nightmarish", "12.2 Nightmarish", 12.2},
-    {"f_12_3_catastrophic", "12.3 Catastrophic", 12.3},
-    {"f_12_4_cataclysmic", "12.4 Cataclysmic", 12.4},
-    {"f_12_5_treacherous", "12.5 Treacherous", 12.5},
-    {"f_12_6_unpassive", "12.6 Unpassive", 12.6},
-    {"f_12_7_maniac", "12.7 Maniac", 12.7},
-    {"f_12_8_elite", "12.8 Elite", 12.8},
-    {"f_12_9_carnage", "12.9 Carnage", 12.9},
-    {"f_12_offensive", "12 Offensive", 12},
-    {"f_13_1_laborious", "13.1 Laborious", 13.1},
-    {"f_13_deathbreaker", "13 Deathbreaker", 13},
-    {"f_2_3_simple", "2.3 Simple", 2.3},
-    {"f_2_4_straightforward", "2.4 Straightforward", 2.4},
-    {"f_2_6_chill", "2.6 Chill", 2.6},
-    {"f_2_7_rare", "2.7 Rare", 2.7},
-    {"f_2_8_alright", "2.8 Alright", 2.8},
-    {"f_2_9_lite_normal", "2.9 Lite-Normal", 2.9},
-    {"f_2_05_easyish", "2.05 Easyish", 2.05},
-    {"f_2_15_common", "2.15 Common", 2.15},
-    {"f_2_1_lenient", "2.1 Lenient", 2.1},
-    {"f_2_25_facile", "2.25 Facile", 2.25},
-    {"f_2_35_sane", "2.35 Sane", 2.35},
-    {"f_2_45_natural", "2.45 Natural", 2.45},
-    {"f_2_55_helpful", "2.55 Helpful", 2.55},
-    {"f_2_65_hopeful", "2.65 Hopeful", 2.65},
-    {"f_2_75_trustworthy", "2.75 Trustworthy", 2.75},
-    {"f_2_85_sub_normal", "2.85 Sub-Normal", 2.85},
-    {"f_2_95_pre_normal", "2.95 Pre-Normal", 2.95},
-    {"f_20_medium_demon", "20 Medium Demon", 20},
-    {"f_22_hard_demon", "22 Hard Demon", 22},
-    {"f_22_moderate_demon", "22 Moderate Demon", 22},
-    {"f_23_very_hard_demon_0", "23 Very Hard Demon-0", 23},
-    {"f_24_harder_demon", "24 Harder Demon", 24},
-    {"f_25_very_harder_demon", "25 Very Harder Demon", 25},
-    {"f_4_1_firm", "4.1 Firm", 4.1},
-    {"f_4_2_tranquilless", "4.2 Tranquilless", 4.2},
-    {"f_4_3_dissatisfied", "4.3 Dissatisfied", 4.3},
-    {"f_4_4_tricky", "4.4 Tricky", 4.4},
-    {"f_4_5_trickier", "4.5 Trickier", 4.5},
-    {"f_4_6_peaceless", "4.6 Peaceless", 4.6},
-    {"f_4_7_firmer", "4.7 Firmer", 4.7},
-    {"f_4_8_warm", "4.8 Warm", 4.8},
-    {"f_4_9_warmer", "4.9 Warmer", 4.9},
-    {"f_45_free_demon", "45 Free Demon", 45},
-    {"f_5_1_heated", "5.1 Heated", 5.1},
-    {"f_5_2_complex", "5.2 Complex", 5.2},
-    {"f_5_3_spicy", "5.3 Spicy", 5.3},
-    {"f_5_4_spicier", "5.4 Spicier", 5.4},
-    {"f_5_5_challenging", "5.5 Challenging", 5.5},
-    {"f_5_6_hot", "5.6 Hot", 5.6},
-    {"f_5_7_spiciest", "5.7 Spiciest", 5.7},
-    {"f_5_8_hallucinated", "5.8 Hallucinated", 5.8},
-    {"f_5_9_hotter", "5.9 Hotter", 5.9},
-    {"f_5_intricate", "5 Intricate", 5},
-    {"f_6_1_hardened", "6.1 Hardened", 6.1},
-    {"f_6_2_unbalanced", "6.2 Unbalanced", 6.2},
-    {"f_6_3_very_spicy", "6.3 Very Spicy", 6.3},
-    {"f_6_4_hottest", "6.4 Hottest", 6.4},
-    {"f_6_5_severish", "6.5 Severish", 6.5},
-    {"f_6_6_difficult", "6.6 Difficult", 6.6},
-    {"f_6_7_annoyed", "6.7 Annoyed", 6.7},
-    {"f_6_8_vexed", "6.8 Vexed", 6.8},
-    {"f_6_9_brutalish", "6.9 Brutalish", 6.9},
-    {"f_7_0_tough", "7.0 Tough", 7},
-    {"f_7_1_very_hot", "7.1 Very Hot", 7.1},
-    {"f_7_2_toughish", "7.2 Toughish", 7.2},
-    {"f_7_3_careless", "7.3 Careless", 7.3},
-    {"f_7_4_cunning", "7.4 Cunning", 7.4},
-    {"f_7_5_hardest", "7.5 Hardest", 7.5},
-    {"f_7_6_hardester", "7.6 Hardester", 7.6},
-    {"f_7_7_complicated", "7.7 Complicated", 7.7},
-    {"f_7_8_frustrating", "7.8 Frustrating", 7.8},
-    {"f_7_9_lite_insane", "7.9 Lite-Insane", 7.9},
-    {"f_8_0_insane", "8.0 Insane", 8},
-    {"f_8_1_irritating", "8.1 Irritating", 8.1},
-    {"f_8_2_infuriating", "8.2 Infuriating", 8.2},
-    {"f_8_3_strict", "8.3 Strict", 8.3},
-    {"f_8_4_insanity", "8.4 Insanity", 8.4},
-    {"f_8_5_brutal", "8.5 Brutal", 8.5},
-    {"f_8_6_furious", "8.6 Furious", 8.6},
-    {"f_8_7_crazy", "8.7 Crazy", 8.7},
-    {"f_8_7_lite_extreme", "8.7 Lite-Extreme", 8.7},
-    {"f_8_8_crazier", "8.8 Crazier", 8.8},
-    {"f_8_8_sub_painful", "8.8 Sub-Painful", 8.8},
-    {"f_8_9_painful", "8.9 Painful", 8.9},
-    {"f_9_1_expert", "9.1 Expert", 9.1},
-    {"f_9_1_extremer", "9.1 Extremer", 9.1},
-    {"f_9_2_loud", "9.2 Loud", 9.2},
-    {"f_9_3_louder", "9.3 Louder", 9.3},
-    {"f_9_4_despair", "9.4 Despair", 9.4},
-    {"f_9_4_perplexing", "9.4 Perplexing", 9.4},
-    {"f_9_5_crazy", "9.5 Crazy", 9.5},
-    {"f_9_5_severe", "9.5 Severe", 9.5},
-    {"f_9_6_despicable", "9.6 Despicable", 9.6},
-    {"f_9_7_remorseless", "9.7 Remorseless", 9.7},
-    {"f_9_8_madness", "9.8 Madness", 9.8},
-    {"f_9_9_excruciating", "9.9 Excruciating", 9.9},
-    {"f_9_extreme", "9 Extreme", 9},
+    {"f_10_1_ridiculous", "Ridiculous", 10.1},
+    {"f_10_2_frightening", "Frightening", 10.2},
+    {"f_10_3_ballistic", "Ballistic", 10.3},
+    {"f_10_4_atrocious", "Atrocious", 10.4},
+    {"f_10_5_tremendous", "Tremendous", 10.5},
+    {"f_10_6_preposterous", "Preposterous", 10.6},
+    {"f_10_7_absurd", "Absurd", 10.7},
+    {"f_10_8_ludicrous", "Ludicrous", 10.8},
+    {"f_10_9_enraging", "Enraging", 10.9},
+    {"f_10_craziest", "Craziest", 10},
+    {"f_11_1_breaker", "Breaker", 11.1},
+    {"f_11_2_petrifying", "Petrifying", 11.2},
+    {"f_11_3_horrifying", "Horrifying", 11.3},
+    {"f_11_4_terrifying", "Terrifying", 11.4},
+    {"f_11_5_acrimonious", "Acrimonious", 11.5},
+    {"f_11_6_agressive", "Agressive", 11.6},
+    {"f_11_7_chaotic", "Chaotic", 11.7},
+    {"f_11_8_statiate", "Statiate", 11.8},
+    {"f_11_9_ferocious", "Ferocious", 11.9},
+    {"f_11_misanthrope", "Misanthrope", 11},
+    {"f_12_1_bonkers", "Bonkers", 12.1},
+    {"f_12_2_nightmarish", "Nightmarish", 12.2},
+    {"f_12_3_catastrophic", "Catastrophic", 12.3},
+    {"f_12_4_cataclysmic", "Cataclysmic", 12.4},
+    {"f_12_5_treacherous", "Treacherous", 12.5},
+    {"f_12_6_unpassive", "Unpassive", 12.6},
+    {"f_12_7_maniac", "Maniac", 12.7},
+    {"f_12_8_elite", "Elite", 12.8},
+    {"f_12_9_carnage", "Carnage", 12.9},
+    {"f_12_offensive", "Offensive", 12},
+    {"f_13_1_laborious", "Laborious", 13.1},
+    {"f_13_deathbreaker", "Deathbreaker", 13},
+    {"f_2_3_simple", "Simple", 2.3},
+    {"f_2_4_straightforward", "Straightforward", 2.4},
+    {"f_2_6_chill", "Chill", 2.6},
+    {"f_2_7_rare", "Rare", 2.7},
+    {"f_2_8_alright", "Alright", 2.8},
+    {"f_2_9_lite_normal", "Lite-Normal", 2.9},
+    {"f_2_05_easyish", "Easyish", 2.05},
+    {"f_2_15_common", "Common", 2.15},
+    {"f_2_1_lenient", "Lenient", 2.1},
+    {"f_2_25_facile", "Facile", 2.25},
+    {"f_2_35_sane", "Sane", 2.35},
+    {"f_2_45_natural", "Natural", 2.45},
+    {"f_2_55_helpful", "Helpful", 2.55},
+    {"f_2_65_hopeful", "Hopeful", 2.65},
+    {"f_2_75_trustworthy", "Trustworthy", 2.75},
+    {"f_2_85_sub_normal", "Sub-Normal", 2.85},
+    {"f_2_95_pre_normal", "Pre-Normal", 2.95},
+    {"f_20_medium_demon", "Medium Demon", 20},
+    {"f_22_hard_demon", "Hard Demon", 22},
+    {"f_22_moderate_demon", "Moderate Demon", 22},
+    {"f_23_very_hard_demon_0", "Very Hard Demon-0", 23},
+    {"f_24_harder_demon", "Harder Demon", 24},
+    {"f_25_very_harder_demon", "Very Harder Demon", 25},
+    {"f_4_1_firm", "Firm", 4.1},
+    {"f_4_2_tranquilless", "Tranquilless", 4.2},
+    {"f_4_3_dissatisfied", "Dissatisfied", 4.3},
+    {"f_4_4_tricky", "Tricky", 4.4},
+    {"f_4_5_trickier", "Trickier", 4.5},
+    {"f_4_6_peaceless", "Peaceless", 4.6},
+    {"f_4_7_firmer", "Firmer", 4.7},
+    {"f_4_8_warm", "Warm", 4.8},
+    {"f_4_9_warmer", "Warmer", 4.9},
+    {"f_45_free_demon", "Free Demon", 45},
+    {"f_5_1_heated", "Heated", 5.1},
+    {"f_5_2_complex", "Complex", 5.2},
+    {"f_5_3_spicy", "Spicy", 5.3},
+    {"f_5_4_spicier", "Spicier", 5.4},
+    {"f_5_5_challenging", "Challenging", 5.5},
+    {"f_5_6_hot", "Hot", 5.6},
+    {"f_5_7_spiciest", "Spiciest", 5.7},
+    {"f_5_8_hallucinated", "Hallucinated", 5.8},
+    {"f_5_9_hotter", "Hotter", 5.9},
+    {"f_5_intricate", "Intricate", 5},
+    {"f_6_1_hardened", "Hardened", 6.1},
+    {"f_6_2_unbalanced", "Unbalanced", 6.2},
+    {"f_6_3_very_spicy", "Very Spicy", 6.3},
+    {"f_6_4_hottest", "Hottest", 6.4},
+    {"f_6_5_severish", "Severish", 6.5},
+    {"f_6_6_difficult", "Difficult", 6.6},
+    {"f_6_7_annoyed", "Annoyed", 6.7},
+    {"f_6_8_vexed", "Vexed", 6.8},
+    {"f_6_9_brutalish", "Brutalish", 6.9},
+    {"f_7_0_tough", "Tough", 7},
+    {"f_7_1_very_hot", "Very Hot", 7.1},
+    {"f_7_2_toughish", "Toughish", 7.2},
+    {"f_7_3_careless", "Careless", 7.3},
+    {"f_7_4_cunning", "Cunning", 7.4},
+    {"f_7_5_hardest", "Hardest", 7.5},
+    {"f_7_6_hardester", "Hardester", 7.6},
+    {"f_7_7_complicated", "Complicated", 7.7},
+    {"f_7_8_frustrating", "Frustrating", 7.8},
+    {"f_7_9_lite_insane", "Lite-Insane", 7.9},
+    {"f_8_0_insane", "Insane", 8},
+    {"f_8_1_irritating", "Irritating", 8.1},
+    {"f_8_2_infuriating", "Infuriating", 8.2},
+    {"f_8_3_strict", "Strict", 8.3},
+    {"f_8_4_insanity", "Insanity", 8.4},
+    {"f_8_5_brutal", "Brutal", 8.5},
+    {"f_8_6_furious", "Furious", 8.6},
+    {"f_8_7_crazy", "Crazy", 8.7},
+    {"f_8_7_lite_extreme", "Lite-Extreme", 8.7},
+    {"f_8_8_crazier", "Crazier", 8.8},
+    {"f_8_8_sub_painful", "Sub-Painful", 8.8},
+    {"f_8_9_painful", "Painful", 8.9},
+    {"f_9_1_expert", "Expert", 9.1},
+    {"f_9_1_extremer", "Extremer", 9.1},
+    {"f_9_2_loud", "Loud", 9.2},
+    {"f_9_3_louder", "Louder", 9.3},
+    {"f_9_4_despair", "Despair", 9.4},
+    {"f_9_4_perplexing", "Perplexing", 9.4},
+    {"f_9_5_crazy", "Crazy", 9.5},
+    {"f_9_5_severe", "Severe", 9.5},
+    {"f_9_6_despicable", "Despicable", 9.6},
+    {"f_9_7_remorseless", "Remorseless", 9.7},
+    {"f_9_8_madness", "Madness", 9.8},
+    {"f_9_9_excruciating", "Excruciating", 9.9},
+    {"f_9_extreme", "Extreme", 9},
     {"f_absolute_infinity_noob", "Absolute infinity noob", 5},
     {"f_absurd_sds", "Absurd (SDS)", 5},
     {"f_abysmal1", "Abysmal", 5},
@@ -953,6 +1094,91 @@ struct DefaultFace { int levelID; char const* file; };
 inline constexpr DefaultFace kDefaultFaces[] = {
     {27690100, "f_orig_slaughterhouse"},  // Slaughterhouse by icedcave
     {4125776, "f_orig_silent"},           // Silent clubstep by TheRealSailent
+    {110816181, "f_xd_01"}, // BOOBAWAMBA
+    {112313819, "f_xd_03"}, // Anathema
+    {110815379, "f_xd_04"}, // Spectre
+    {91351939, "f_xd_05"}, // Tunnel of Despair
+    {113599729, "f_xd_06"}, // Subterminal Point
+    {107805281, "f_xd_07"}, // Menace
+    {93917076, "f_xd_08"}, // The Lightning Rod
+    {85133223, "f_xd_09"}, // poocubed
+    {109439644, "f_xd_10"}, // KOSETSU
+    {90477539, "f_xd_11"}, // Saul Goodman
+    {95851008, "f_xd_12"}, // Eyes in the Water
+    {89414220, "f_xd_13"}, // MINUSdry
+    {94969889, "f_xd_14"}, // Belladonna
+    {81139702, "f_xd_15"}, // The Hallucination
+    {94359172, "f_xd_16"}, // COMBUSTION
+    {89187968, "f_xd_17"}, // Edge of Destiny
+    {82544060, "f_xd_18"}, // Mayhem
+    {81011195, "f_xd_19"}, // walter white
+    {96314787, "f_xd_20"}, // Deadlier Clubstep
+    {103925676, "f_xd_21"}, // PSYCHOPATH
+    {110500920, "f_xd_22"}, // The Yangire
+    {95998005, "f_xd_23"}, // SARYYX NEVER CLEAR
+    {113443235, "f_xd_24"}, // Apocalyptic Trilogy
+    {105593215, "f_xd_25"}, // ORDINARY
+    {113220284, "f_xd_26"}, // The Plunge
+    {96083028, "f_xd_27"}, // Midnight
+    {82249742, "f_xd_28"}, // Sinister Silence
+    {93339534, "f_xd_29"}, // Damascus
+    {110991117, "f_xd_30"}, // Waterfall
+    {108708033, "f_xd_31"}, // Coalescence
+    {109947627, "f_xd_32"}, // BPATA MPAKA
+    {95049815, "f_xd_33"}, // Climax
+    {88203501, "f_xd_34"}, // UNKNOWN
+    {107238250, "f_xd_36"}, // Viprin UFO
+    {76543324, "f_xd_37"}, // Verdant Landscape
+    {104672501, "f_xd_38"}, // ATOMIC CANNON Mk III
+    {93917362, "f_xd_39"}, // Delta
+    {105748155, "f_xd_40"}, // Checked Steam
+    {79771070, "f_xd_41"}, // Aerial Gleam
+    {99495619, "f_xd_42"}, // Destruction 19
+    {87071894, "f_xd_43"}, // The Paroxysm of Rage
+    {110913375, "f_xd_44"}, // Judgement Knights
+    {107299600, "f_xd_45"}, // Axinie
+    {88611404, "f_xd_46"}, // NEUTRA
+    {105625871, "f_xd_47"}, // Guideless Goobering
+    {108141323, "f_xd_48"}, // DISSONANCE
+    {96035641, "f_xd_49"}, // Scream Machine
+    {97364686, "f_xd_50"}, // Lithium
+    {69289606, "f_xd_51"}, // Widestep
+    {95524621, "f_xd_52"}, // Crackhead Circles
+    {112046512, "f_xd_53"}, // Ascent
+    {95767653, "f_xd_54"}, // Frost Spirit
+    {106522770, "f_xd_55"}, // Dry Out Copyable 2
+    {63996127, "f_xd_56"}, // Cold Sweat
+    {81721025, "f_xd_57"}, // qoUEO
+    {115380769, "f_xd_58"}, // Starlit Stroll
+    {96471171, "f_xd_59"}, // ConClusion
+    {115151904, "f_xd_60"}, // ta1LSD0ll
+    {88136707, "f_xd_61"}, // Sky Shredder
+    {58355141, "f_xd_62"}, // Calculator Core
+    {94578424, "f_xd_63"}, // Trotil
+    {94156085, "f_xd_64"}, // shimmer
+    {88233955, "f_xd_65"}, // DIRECTIONS
+    {91180835, "f_xd_67"}, // ATOMIC CANNON Mk II
+    {76159410, "f_xd_68"}, // Cosmic Cyclone
+    {33498127, "f_xd_69"}, // SARY NEVER CLEAR
+    {93155813, "f_xd_70"}, // Rigel
+    {71912451, "f_xd_72"}, // RUST
+    {90597202, "f_xd_73"}, // CORRODERE
+    {82172844, "f_xd_74"}, // Cobwebs
+    {110038200, "f_xd_75"}, // Gloxinia
+    {88822041, "f_xd_76"}, // Neon Skyline
+    {85426437, "f_xd_77"}, // Launchpad Labyrinth
+    {95675702, "f_xd_78"}, // Amalgam
+    {112586799, "f_xd_79"}, // Indivine
+    {85612571, "f_xd_80"}, // RUTHLESS
+    {68654380, "f_xd_81"}, // Omega Interface
+    {104464785, "f_xd_82"}, // Ykds1479ymdppr
+    {114340057, "f_xd_83"}, // Axiom Asterism
+    {88868682, "f_xd_84"}, // SAND SAILOR
+    {82606722, "f_xd_85"}, // The Art of the Blade
+    {103373693, "f_xd_86"}, // FARBIDI THEORY
+    {77518059, "f_xd_87"}, // Descent Into Exile
+    {96383663, "f_xd_88"}, // Deep Bass
+    {111193316, "f_xd_90"}, // Scrubbabingo force
     {93091893, "f_deimos_doggie"}, // Deimos, ItsHybrid, verified by Doggie
     {55624478, "f_lref_04"}, // Ragnarok
     {54615662, "f_lref_06"}, // The Yandere
@@ -2802,7 +3028,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {99773808, "f_ill_08"}, // ILL #1301
     {114597759, "f_ill_08"}, // ILL #1302
     {144433157, "f_ill_08"}, // ILL #1303
-    {116174063, "f_ill_08"}, // ILL #1304
+    {116174063, "f_xd_02"}, // Every End
     {126998019, "f_ill_08"}, // ILL #1305
     {100580175, "f_ill_08"}, // ILL #1306
     {62912799, "f_ill_08"}, // ILL #1308
@@ -2975,7 +3201,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {63917440, "f_ill_07"}, // ILL #1493
     {74247385, "f_ill_07"}, // ILL #1494
     {97159916, "f_ill_07"}, // ILL #1495
-    {93340783, "f_ill_07"}, // ILL #1496
+    {93340783, "f_xd_35"}, // Cimmerian Shade
     {74172530, "f_ill_07"}, // ILL #1497
     {127156357, "f_ill_07"}, // ILL #1498
     {110301293, "f_ill_07"}, // ILL #1499
@@ -3093,7 +3319,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {89334392, "f_ill_06"}, // ILL #1623
     {69096905, "f_ill_06"}, // ILL #1624
     {30551916, "f_ill_06"}, // ILL #1625
-    {57600307, "f_ill_06"}, // ILL #1626
+    {57600307, "f_xd_66"}, // Cognition
     {68996165, "f_ill_06"}, // ILL #1627
     {141391087, "f_ill_06"}, // ILL #1628
     {67022518, "f_ill_06"}, // ILL #1629
@@ -3107,7 +3333,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {71129776, "f_ill_06"}, // ILL #1638
     {14103875, "f_ill_06"}, // ILL #1639
     {68073810, "f_ill_06"}, // ILL #1640
-    {58150142, "f_ill_06"}, // ILL #1641
+    {58150142, "f_xd_71"}, // Akashic Records
     {71220733, "f_ill_06"}, // ILL #1642
     {4749156, "f_ill_06"}, // ILL #1643
     {142968627, "f_ill_06"}, // ILL #1644
@@ -3120,7 +3346,7 @@ inline constexpr DefaultFace kDefaultFaces[] = {
     {52310333, "f_lref_35"}, // Lucid Nightmares
     {76318223, "f_ill_06"}, // ILL #1652
     {67646275, "f_ill_06"}, // ILL #1653
-    {57828784, "f_ill_06"}, // ILL #1654
+    {57828784, "f_xd_89"}, // The Rupture
     {19761735, "f_ill_06"}, // ILL #1655
     {124452891, "f_ill_06"}, // ILL #1656
     {8965065, "f_ill_06"}, // ILL #1657

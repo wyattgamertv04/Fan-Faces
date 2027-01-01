@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.92.0
+- Face names no longer start with their star number
+- 11 faces from Merciful to Lousy, original art used with its creator's permission
+- The older Carefree face (2.32 stars) is now called Happy-Go-Lucky
+- 40 new original Extreme Demon faces
+- 90 new Extreme Demon faces
+- Thinking Space II face is full size, without the rings
+
 ## v0.91.0
 - Novice face (3.8125 stars), original art used with its creator's permission
 

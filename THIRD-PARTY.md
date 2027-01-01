@@ -29,3 +29,9 @@ SOFTWARE.
 
 f_more_*.png are from More Difficulties by Uproxide (https://github.com/Uproxide/more-difficulties),
 used with permission.
+
+## Merciful to Lousy faces
+
+f_merciful, f_freebie, f_carefree, f_genius, f_entertaining, f_standard, f_regular,
+f_typical, f_medium, f_average and f_lousy are cut from their creator's video,
+used with permission.
